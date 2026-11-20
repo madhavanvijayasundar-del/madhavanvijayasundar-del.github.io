@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madhavan V (Maddy) — AI & Cloud Systems Engineer</title>
+  <meta name="description" content="Portfolio of Madhavan V (Maddy) — AI & Agentic Systems Engineer, LLMOps, and Cloud-Native Infrastructure specialist building LangGraph agents, MCP integrations, and Hybrid RAG pipelines." />
+  <meta name="theme-color" content="#090d16" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Prevent flash of incorrect theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('maddy-portfolio-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            canvas: '#090d16',
+            surface: '#111827',
+            accentIndigo: '#6366f1',
+            accentCyan: '#06b6d4',
+            accentEmerald: '#10b981'
+          },
+          boxShadow: {
+            glowIndigo: '0 0 40px -12px rgba(99, 102, 241, 0.35)',
+            glowCyan: '0 0 40px -12px rgba(6, 182, 212, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle background dot-grid pattern inspired by Vercel / Linear */
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Ambient top hero glow */
+    .hero-ambient {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(99, 102, 241, 0.14), transparent 72%),
+        radial-gradient(40% 35% at 85% 15%, rgba(6, 182, 212, 0.10), transparent 70%);
+    }
+    .dark .hero-ambient {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(99, 102, 241, 0.20), transparent 72%),
+        radial-gradient(40% 35% at 85% 15%, rgba(6, 182, 212, 0.14), transparent 70%);
+    }
+
+    /* Blinking terminal cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 1.05s infinite;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth modal animation */
+    .modal-panel {
+      transform: scale(0.96) translateY(8px);
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+    .modal-open .modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.55);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .cursor-blink {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-900 dark:selection:text-indigo-200 overflow-x-hidden transition-colors duration-300">
+
+  <!-- Background dot-grid and ambient glow layer -->
+  <div class="fixed inset-0 -z-20 bg-dot-grid pointer-events-none" aria-hidden="true"></div>
+  <div class="fixed inset-0 -z-10 hero-ambient pointer-events-none" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVIGATION BAR
+  ========================================================== -->
+  <header id="top-nav" class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#hero" class="group inline-flex items-center gap-2.5 font-mono text-base font-semibold tracking-tight text-slate-900 dark:text-white focus:outline-none">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 text-white text-xs font-bold shadow-sm group-hover:scale-105 transition-transform">
+          M
+        </span>
+        <span>maddy<span class="text-indigo-500 dark:text-cyan-400">.ai</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+        <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">Projects</a>
+        <a href="#stack" data-nav="stack" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">Stack</a>
+        <a href="#experience" data-nav="experience" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">Experience</a>
+        <a href="#credentials" data-nav="credentials" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">Credentials</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Theme Toggle + GitHub + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Theme" title="Toggle theme" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/60 dark:hover:border-cyan-400/60 hover:text-indigo-600 dark:hover:text-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+          <!-- Sun icon (visible in dark mode to switch to light) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon icon (visible in light mode to switch to dark) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- GitHub Profile Link -->
+        <a href="https://github.com/madhavanvijayasundar-del" target="_blank" rel="noopener noreferrer" aria-label="Madhavan's GitHub Profile" title="GitHub Profile" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/60 dark:hover:border-cyan-400/60 hover:text-indigo-600 dark:hover:text-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer" class="md:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/60 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+          <svg id="hamburger-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="close-menu-icon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#090d16]/95 backdrop-blur-xl">
+      <nav aria-label="Mobile Navigation" class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1.5">
+        <a href="#projects" data-nav="projects" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Projects</a>
+        <a href="#stack" data-nav="stack" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Stack</a>
+        <a href="#experience" data-nav="experience" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Experience</a>
+        <a href="#credentials" data-nav="credentials" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Credentials</a>
+        <a href="#contact" data-nav="contact" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section id="hero" class="relative pt-14 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Identity & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Live Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10b981]"></span>
+              </span>
+              <span>Open to Global Remote AI &amp; LLMOps Roles</span>
+            </div>
+
+            <!-- Headline & Subtitle -->
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                Madhavan V <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-indigo-400 to-cyan-400">(Maddy)</span>
+              </h1>
+              <p class="font-mono text-sm sm:text-base font-medium text-indigo-600 dark:text-cyan-400 tracking-tight">
+                AI &amp; Agentic Systems Engineer | LLMOps | Cloud-Native Infrastructure
+              </p>
+            </div>
+
+            <!-- Value Proposition -->
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Building production-grade Agentic AI workflows, Hybrid RAG evaluation pipelines, and autonomous cloud operations—backed by 4+ years of enterprise Azure, IaC, and DevOps engineering.
+            </p>
+
+            <!-- Location Badge -->
+            <div class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+              <svg class="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Pollachi, Tamil Nadu, India · Global Remote</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#projects" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-glowIndigo transition-all active:scale-[0.98]">
+                <span>Explore AI Projects</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a href="https://github.com/madhavanvijayasundar-del" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] hover:border-indigo-500/60 dark:hover:border-cyan-400/60 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-all active:scale-[0.98]">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub Profile</span>
+              </a>
+
+              <button type="button" data-copy="madhavanvijayasundar@gmail.com" data-copy-label="Email address" class="copy-trigger inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#111827]/70 hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 text-sm font-medium transition-all active:scale-[0.98]">
+                <svg class="w-4 h-4 text-cyan-600 dark:text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Terminal / JSON Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#0d1322] text-slate-200 shadow-2xl shadow-indigo-500/10 overflow-hidden">
+              <!-- Terminal Header Bar -->
+              <div class="flex items-center justify-between px-4 py-3 bg-[#111827] border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                  <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                  <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+
+                <!-- Tab Switcher: profile.json vs architecture.sh -->
+                <div class="flex items-center gap-1 bg-[#090d16] p-1 rounded-lg border border-slate-800/90" role="tablist" aria-label="Terminal Profile View">
+                  <button type="button" role="tab" aria-selected="true" data-terminal-tab="json" class="terminal-tab px-2.5 py-1 rounded-md font-mono text-xs font-medium bg-indigo-500/20 text-cyan-300 border border-indigo-500/40 transition-all">
+                    profile.json
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-terminal-tab="sh" class="terminal-tab px-2.5 py-1 rounded-md font-mono text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">
+                    architecture.sh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Terminal Body: profile.json -->
+              <div id="terminal-panel-json" class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
+                <div class="text-slate-500 mb-2 select-none">// ~/maddy.ai/profile.json</div>
+                <pre class="whitespace-pre text-slate-200"><code><span class="text-slate-400">{</span>
+  <span class="text-cyan-400">"engineer"</span><span class="text-slate-400">:</span> <span class="text-emerald-400">"Madhavan V (Maddy)"</span><span class="text-slate-400">,</span>
+  <span class="text-cyan-400">"role"</span><span class="text-slate-400">:</span> <span class="text-emerald-400">"AI &amp; Agentic Systems Engineer"</span><span class="text-slate-400">,</span>
+  <span class="text-cyan-400">"focus"</span><span class="text-slate-400">: [</span>
+    <span class="text-indigo-300">"LangGraph"</span><span class="text-slate-400">,</span>
+    <span class="text-indigo-300">"MCP"</span><span class="text-slate-400">,</span>
+    <span class="text-indigo-300">"Hybrid RAG"</span><span class="text-slate-400">,</span>
+    <span class="text-indigo-300">"LLMOps"</span>
+  <span class="text-slate-400">],</span>
+  <span class="text-cyan-400">"cloud_backbone"</span><span class="text-slate-400">:</span> <span class="text-amber-300">"Azure (AZ-104) · AWS · Terraform"</span><span class="text-slate-400">,</span>
+  <span class="text-cyan-400">"experience"</span><span class="text-slate-400">:</span> <span class="text-emerald-400">"4+ Years"</span><span class="text-slate-400">,</span>
+  <span class="text-cyan-400">"status"</span><span class="text-slate-400">:</span> <span class="text-emerald-400">"Available"</span>
+<span class="text-slate-400">}</span><span class="inline-block w-2 h-4 ml-1 align-middle bg-cyan-400 cursor-blink"></span></code></pre>
+              </div>
+
+              <!-- Terminal Body: architecture.sh -->
+              <div id="terminal-panel-sh" class="hidden p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
+                <div class="text-slate-500 mb-2 select-none"># ~/maddy.ai/architecture.sh</div>
+                <pre class="whitespace-pre text-slate-200"><code><span class="text-emerald-400">maddy@ai-ops</span>:<span class="text-indigo-400">~</span>$ ./deploy_agentic_stack.sh --env prod
+
+<span class="text-cyan-400">[1/4]</span> Indexing enterprise docs -&gt; <span class="text-indigo-300">ChromaDB + Hybrid RAG</span>
+      <span class="text-emerald-400">✓</span> Eval suite (Google GenAI): precision &amp; faithfulness <span class="text-emerald-400">PASS</span>
+
+<span class="text-cyan-400">[2/4]</span> Booting stateful graph -&gt; <span class="text-indigo-300">LangGraph + MCP Server</span>
+      <span class="text-emerald-400">✓</span> Cloud diagnostics &amp; remediation tools mounted
+
+<span class="text-cyan-400">[3/4]</span> Verifying infra backbone -&gt; <span class="text-amber-300">Azure · Terraform · CI/CD</span>
+      <span class="text-emerald-400">✓</span> Observability &amp; security posture active
+
+<span class="text-cyan-400">[4/4]</span> Ready for global remote AI &amp; LLMOps missions.<span class="inline-block w-2 h-4 ml-1 align-middle bg-emerald-400 cursor-blink"></span></code></pre>
+              </div>
+
+              <!-- Terminal Footer Status Bar -->
+              <div class="px-4 py-2.5 bg-[#0a0f1d] border-t border-slate-800/90 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  <span>UTF-8 · main</span>
+                </span>
+                <span>github.com/madhavanvijayasundar-del</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. IMPACT METRICS STRIP
+    ========================================================== -->
+    <section aria-label="Key Engineering Metrics" class="pb-16 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+          <!-- Stat 1 -->
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-[#111827]/85 backdrop-blur-sm hover:border-indigo-500/40 dark:hover:border-indigo-500/40 transition-colors">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">4+ Years</div>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Enterprise Cloud, DevOps &amp; AI Systems</p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-[#111827]/85 backdrop-blur-sm hover:border-cyan-500/40 dark:hover:border-cyan-500/40 transition-colors">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-cyan-400 tracking-tight">3 Featured</div>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Production Agentic AI &amp; RAG Repos</p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-[#111827]/85 backdrop-blur-sm hover:border-indigo-500/40 dark:hover:border-indigo-500/40 transition-colors">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">3x Certified</div>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Microsoft Azure (AZ-104, AI-900, AZ-900)</p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-[#111827]/85 backdrop-blur-sm hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-colors">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 tracking-tight">Frontier AI</div>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">LLM Evaluation &amp; RLHF (Mercor, Outlier, TELUS)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. FEATURED AI PROJECTS SECTION
+    ========================================================== -->
+    <section id="projects" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div class="space-y-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">01 // Featured Work</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Featured AI Projects</h2>
+            <p class="text-slate-600 dark:text-slate-400 max-w-xl text-sm sm:text-base">
+              Production-focused agentic systems, evaluation engines, and structured LLM pipelines engineered for reliability.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="All" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-indigo-600 text-white shadow-sm">
+              All
+            </button>
+            <button type="button" data-filter="Agentic AI" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
+              Agentic AI
+            </button>
+            <button type="button" data-filter="RAG & Eval" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
+              RAG &amp; Eval
+            </button>
+            <button type="button" data-filter="LLM Apps" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
+              LLM Apps
+            </button>
+            <button type="button" data-filter="Automation" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
+              Automation
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive 2-Column Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically via JS for clean filtering & modal binding -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. TECHNICAL ARSENAL (BENTO SKILLS SECTION)
+    ========================================================== -->
+    <section id="stack" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 mb-10 reveal">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">02 // Technical Arsenal</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Systems &amp; AI Engineering Stack</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-2xl text-sm sm:text-base">
+            Bridging frontier agentic AI orchestration with battle-tested cloud infrastructure, observability, and automation.
+          </p>
+        </div>
+
+        <!-- Bento-style Multi-Card Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-5 reveal">
+          <!-- Card 1: AI & Agentic Workflows (Featured wide bento card) -->
+          <div class="md:col-span-4 p-6 rounded-2xl border border-indigo-500/30 dark:border-indigo-500/30 bg-gradient-to-br from-white via-white to-indigo-50/50 dark:from-[#111827] dark:via-[#111827] dark:to-indigo-950/30 shadow-sm hover:border-indigo-500/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">AI &amp; Agentic Workflows</h3>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Primary Engineering Focus</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">LangGraph</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">Model Context Protocol (MCP)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">Hybrid RAG</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">Prompt Engineering</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">RLHF &amp; Model Evaluation</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">Google GenAI SDK</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">ChromaDB</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors">n8n</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Languages & Data -->
+          <div class="md:col-span-2 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-cyan-500/50 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Languages &amp; Data</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-cyan-500/60 transition-colors">Python (Asyncio &amp; Algorithms)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-cyan-500/60 transition-colors">SQL</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-cyan-500/60 transition-colors">JSON</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-cyan-500/60 transition-colors">PowerBI</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Cloud & Infrastructure -->
+          <div class="md:col-span-2 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-500/50 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Cloud &amp; Infrastructure</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-sky-500/60 transition-colors">Microsoft Azure</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-sky-500/60 transition-colors">AWS</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-sky-500/60 transition-colors">Terraform</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-sky-500/60 transition-colors">Bicep</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-sky-500/60 transition-colors">Docker</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-sky-500/60 transition-colors">Kubernetes</span>
+            </div>
+          </div>
+
+          <!-- Card 4: DevOps & Security -->
+          <div class="md:col-span-2 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-emerald-500/50 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">DevOps &amp; Security</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-500/60 transition-colors">Azure DevOps CI/CD</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-500/60 transition-colors">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-500/60 transition-colors">Qualys Vulnerability Management</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-500/60 transition-colors">Azure Monitor</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-500/60 transition-colors">Log Analytics</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-500/60 transition-colors">ITSM</span>
+            </div>
+          </div>
+
+          <!-- Card 5: App & Integration -->
+          <div class="md:col-span-2 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-violet-500/50 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">App &amp; Integration</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-violet-500/60 transition-colors">Streamlit</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-violet-500/60 transition-colors">REST APIs</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-violet-500/60 transition-colors">Structured LLM Outputs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CAREER TIMELINE (PROFESSIONAL EXPERIENCE)
+    ========================================================== -->
+    <section id="experience" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 mb-12 reveal">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">03 // Career Trajectory</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Professional Experience</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-2xl text-sm sm:text-base">
+            From backend APIs and large-scale Azure infrastructure leadership into full-focus AI engineering and frontier LLM evaluation.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-9 space-y-8 before:content-[''] before:absolute before:left-[7px] sm:before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-emerald-500 before:via-indigo-500/60 before:to-slate-300 dark:before:to-slate-800">
+
+          <!-- Experience 1: Current / AI Engineer -->
+          <article class="relative reveal">
+            <span class="absolute -left-6 sm:-left-9 top-6 flex h-4 w-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500">
+              <span class="h-2 w-2 rounded-full bg-[#10b981]"></span>
+            </span>
+            <div class="p-6 rounded-2xl border border-emerald-500/30 dark:border-emerald-500/30 bg-white dark:bg-[#111827] shadow-sm hover:border-emerald-500/60 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Freelance AI Engineer &amp; Technical Evaluator</h3>
+                  <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400">Mercor, Outlier AI, TELUS Digital</p>
+                </div>
+                <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full font-mono text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                  Late 2026 – Present
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>Executed technical writing, adversarial model breaking, and complex reasoning evaluations for frontier LLMs across <strong>Mercor (Project Odin)</strong> and <strong>Outlier AI (Project Aether)</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>Evaluated multilingual text-to-audio captioning models on <strong>TELUS Digital (T2A Project)</strong> and passed technical vetting benchmarks in Python algorithms and Docker troubleshooting.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Experience 2: Infosys -->
+          <article class="relative reveal">
+            <span class="absolute -left-6 sm:-left-9 top-6 flex h-4 w-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-indigo-500/15 border border-indigo-500/70">
+              <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+            </span>
+            <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-500/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Senior Associate Consultant &amp; Offshore Team Lead</h3>
+                  <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400">Infosys India Private Limited (Bupa Project)</p>
+                </div>
+                <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  Sep 2025 – Sep 2026
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                  <span>Led offshore environment management operations for <strong>Bupa healthcare</strong>, overseeing ITSM workflows and release readiness.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                  <span>Architected and maintained <strong>Azure DevOps CI/CD</strong> pipelines to streamline deployment velocity and operational reliability.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                  <span>Directed enterprise security posture reporting by integrating <strong>Qualys</strong> vulnerability dashboards with <strong>PowerBI</strong>.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Experience 3: G7CR Technologies -->
+          <article class="relative reveal">
+            <span class="absolute -left-6 sm:-left-9 top-6 flex h-4 w-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-cyan-500/15 border border-cyan-500/70">
+              <span class="h-2 w-2 rounded-full bg-cyan-500"></span>
+            </span>
+            <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-cyan-500/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Senior Cloud Engineer</h3>
+                  <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400">G7CR Technologies India Pvt Ltd (A Noventiq Company)</p>
+                </div>
+                <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  Jul 2022 – Jul 2025
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-500 shrink-0"></span>
+                  <span>Designed and provisioned scalable Microsoft Azure cloud environments using Infrastructure-as-Code (<strong>Terraform</strong> and <strong>Bicep</strong>).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-500 shrink-0"></span>
+                  <span>Implemented full-stack observability, alerting, and log ingestion pipelines utilizing <strong>Azure Monitor</strong> and <strong>Log Analytics</strong>.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Experience 4: Vertex Spatial Solutions -->
+          <article class="relative reveal">
+            <span class="absolute -left-6 sm:-left-9 top-6 flex h-4 w-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-slate-400/20 border border-slate-400 dark:border-slate-600">
+              <span class="h-2 w-2 rounded-full bg-slate-500 dark:bg-slate-400"></span>
+            </span>
+            <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-slate-400/50 dark:hover:border-slate-700 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Software Development Intern</h3>
+                  <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400">Vertex Spatial Solutions India Private Limited</p>
+                </div>
+                <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  Jul 2021 – Feb 2022
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Developed backend <strong>REST APIs</strong> and optimized relational <strong>SQL</strong> queries for spatial data applications.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. EDUCATION & CERTIFICATIONS SECTION
+    ========================================================== -->
+    <section id="credentials" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 mb-10 reveal">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">04 // Credentials</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+          <!-- Column 1: Microsoft Certifications -->
+          <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Microsoft Certifications</h3>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Verified Cloud &amp; AI Credentials</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <!-- AZ-104 -->
+              <div class="flex items-center justify-between gap-4 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090d16]/70 hover:border-indigo-500/50 transition-colors">
+                <div>
+                  <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Azure Administrator Associate</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Microsoft Certified · Cloud Architecture &amp; Operations</div>
+                </div>
+                <span class="shrink-0 px-3 py-1 rounded-lg font-mono text-xs font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+                  AZ-104
+                </span>
+              </div>
+
+              <!-- AI-900 -->
+              <div class="flex items-center justify-between gap-4 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090d16]/70 hover:border-cyan-500/50 transition-colors">
+                <div>
+                  <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Azure AI Fundamentals</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Microsoft Certified · Machine Learning &amp; GenAI</div>
+                </div>
+                <span class="shrink-0 px-3 py-1 rounded-lg font-mono text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+                  AI-900
+                </span>
+              </div>
+
+              <!-- AZ-900 -->
+              <div class="flex items-center justify-between gap-4 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090d16]/70 hover:border-indigo-500/50 transition-colors">
+                <div>
+                  <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Azure Fundamentals</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Microsoft Certified · Core Cloud Services</div>
+                </div>
+                <span class="shrink-0 px-3 py-1 rounded-lg font-mono text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+                  AZ-900
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Academic Education -->
+          <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] space-y-5 flex flex-col justify-between">
+            <div class="space-y-5">
+              <div class="flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">Academic Education</h3>
+                  <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Computer Science &amp; Information Technology</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <!-- MCA -->
+                <div class="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090d16]/70">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-semibold text-base text-slate-900 dark:text-white">Master of Computer Applications (MCA)</h4>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">May 2022</span>
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Gandhigram Rural Institute</p>
+                </div>
+
+                <!-- B.Sc. IT -->
+                <div class="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090d16]/70">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-semibold text-base text-slate-900 dark:text-white">B.Sc. in Information Technology</h4>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Jul 2020</span>
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">NPR Arts And Science College</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Continuous Learning Footer Note -->
+            <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center gap-2.5 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span class="h-2 w-2 rounded-full bg-cyan-400 shrink-0"></span>
+              <span>Continuous focus: Agentic architectures, RAG evals &amp; Python algorithms.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT SECTION
+    ========================================================== -->
+    <section id="contact" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 mb-10 reveal">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">05 // Get In Touch</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Let's Build Reliable AI Systems</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-2xl text-sm sm:text-base">
+            Available for Global Remote AI Engineering, LLMOps, Agentic AI development, and frontier model evaluation engagements.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Email Card -->
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex items-center justify-between gap-3 hover:border-indigo-500/50 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</div>
+                  <a href="mailto:madhavanvijayasundar@gmail.com" class="block text-sm font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-cyan-400 truncate">
+                    madhavanvijayasundar@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button type="button" data-copy="madhavanvijayasundar@gmail.com" data-copy-label="Email address" title="Copy email" class="copy-trigger shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#090d16] text-slate-700 dark:text-slate-300 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <!-- GitHub Card -->
+            <a href="https://github.com/madhavanvijayasundar-del" target="_blank" rel="noopener noreferrer" class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex items-center justify-between gap-3 hover:border-cyan-500/50 transition-colors group">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 truncate">
+                    github.com/madhavanvijayasundar-del
+                  </div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </a>
+
+            <!-- Phone Card -->
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex items-center justify-between gap-3 hover:border-emerald-500/50 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</div>
+                  <a href="tel:+916383194844" class="block text-sm font-medium text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400">
+                    +91 6383194844
+                  </a>
+                </div>
+              </div>
+              <button type="button" data-copy="+91 6383194844" data-copy-label="Phone number" title="Copy phone" class="copy-trigger shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#090d16] text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex items-center gap-3.5">
+              <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</div>
+                <div class="text-sm font-medium text-slate-900 dark:text-white">Pollachi, Tamil Nadu, India · Remote Worldwide</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Static-Friendly Quick Message Form (Mailto Composer) -->
+          <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Quick Message</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Opens a pre-filled email draft directly in your mail client.</p>
+              </div>
+              <span class="hidden sm:inline-flex font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#090d16] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                mailto://direct
+              </span>
+            </div>
+
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Your Name</label>
+                  <input id="sender-name" name="name" type="text" required placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 dark:focus:border-cyan-400 focus:ring-2 focus:ring-indigo-500/20 transition-all" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Your Email</label>
+                  <input id="sender-email" name="email" type="email" required placeholder="alex@company.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 dark:focus:border-cyan-400 focus:ring-2 focus:ring-indigo-500/20 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Message</label>
+                <textarea id="sender-message" name="message" rows="4" required placeholder="Tell me about the AI engineering role, project scope, or collaboration..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 dark:focus:border-cyan-400 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-y"></textarea>
+              </div>
+
+              <!-- Inline Validation Feedback -->
+              <p id="form-error" class="hidden text-xs font-medium text-rose-500 dark:text-rose-400" role="alert"></p>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-sm font-semibold shadow-glowIndigo transition-all active:scale-[0.98]">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                  </svg>
+                  <span>Compose Email Draft</span>
+                </button>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Zero backend · Works on GitHub Pages</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-[#090d16]/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+        <span class="font-mono font-semibold text-slate-900 dark:text-white">maddy<span class="text-indigo-500 dark:text-cyan-400">.ai</span></span>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <span>&copy; 2026 Madhavan V (Maddy). Built for GitHub Pages.</span>
+      </div>
+
+      <button id="back-to-top" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-xs font-mono font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/60 dark:hover:border-cyan-400/60 hover:text-indigo-600 dark:hover:text-cyan-400 transition-all">
+        <span>Back to top</span>
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT ARCHITECTURE & DETAILS MODAL
+  ========================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-2xl">
+      <!-- Header -->
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md">
+        <div class="space-y-1">
+          <div id="modal-categories" class="flex flex-wrap gap-1.5"></div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h3>
+          <p id="modal-repo" class="font-mono text-xs text-indigo-600 dark:text-cyan-400"></p>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close modal" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 space-y-6">
+        <p id="modal-summary" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+        <!-- Workflow Pipeline Visual -->
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090d16]">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Execution Pipeline</div>
+          <div id="modal-workflow" class="flex flex-wrap items-center gap-2 font-mono text-xs"></div>
+        </div>
+
+        <!-- Technical Highlights -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Architecture &amp; Technical Highlights</h4>
+          <ul id="modal-highlights" class="space-y-3 text-sm text-slate-700 dark:text-slate-300"></ul>
+        </div>
+
+        <!-- Tech Stack Pills -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Technologies Used</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0d1322] flex flex-wrap items-center justify-end gap-3">
+        <button id="modal-close-footer" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          Close
+        </button>
+        <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>View on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SLEEK TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-emerald-500/30 bg-slate-900/95 dark:bg-[#111827]/95 text-white shadow-xl backdrop-blur-md text-sm font-medium">
+      <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. PROJECT DATA REGISTRY
+      -------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          id: 'enterprise-hybrid-rag-eval-engine',
+          title: 'Enterprise Hybrid RAG Eval Engine',
+          repo: 'enterprise-hybrid-rag-eval-engine',
+          categories: ['RAG & Eval'],
+          link: 'https://github.com/madhavanvijayasundar-del/enterprise-hybrid-rag-eval-engine',
+          summary: 'Production-grade Retrieval-Augmented Generation and automated evaluation pipeline engineered for enterprise document sets.',
+          tags: ['Python', 'RAG', 'ChromaDB', 'Google GenAI', 'pypdf', 'Evaluation'],
+          workflow: ['PDF Ingestion (pypdf)', 'Chunking & Embeddings', 'ChromaDB Hybrid Search', 'GenAI Eval Benchmark'],
+          highlights: [
+            'PDF document ingestion and deterministic semantic chunking via pypdf for clean enterprise knowledge preparation.',
+            'Dense vector indexing with ChromaDB paired with hybrid retrieval strategies to maximize context recall.',
+            'Automated retrieval precision and answer faithfulness benchmarking powered by Google GenAI.'
+          ]
+        },
+        {
+          id: 'ops-guardian-mcp-langgraph-agent',
+          title: 'Ops Guardian — MCP & LangGraph Agent',
+          repo: 'ops-guardian-mcp-langgraph-agent',
+          categories: ['Agentic AI', 'Automation'],
+          link: 'https://github.com/madhavanvijayasundar-del/ops-guardian-mcp-langgraph-agent',
+          summary: 'Autonomous multi-step operational agent orchestrating cloud infrastructure diagnostics, incident triage, and remediation workflows.',
+          tags: ['Python', 'LangGraph', 'MCP', 'Agentic AI', 'Cloud Ops'],
+          workflow: ['Alert Trigger', 'LangGraph State Router', 'MCP Tool Execution', 'Triage & Remediation'],
+          highlights: [
+            'Stateful graph orchestration via LangGraph with cyclical reasoning, verification loops, and tool execution.',
+            'Standardized external tool integration using the Model Context Protocol (MCP) for modular ops connectors.',
+            'Automated health checks, log diagnostics, and guided remediation steps tailored for cloud operations.'
+          ]
+        },
+        {
+          id: 'ai-invoice-autopilot',
+          title: 'AI Invoice Autopilot',
+          repo: 'ai-invoice-autopilot',
+          categories: ['LLM Apps', 'Automation'],
+          link: 'https://github.com/madhavanvijayasundar-del/ai-invoice-autopilot',
+          summary: 'End-to-end financial document extraction web app converting raw GST invoices into compliance-ready Excel spreadsheets in the browser.',
+          tags: ['Python', 'Streamlit', 'Gemini API', 'Structured JSON', 'Excel Export'],
+          workflow: ['Streamlit Upload UI', 'Gemini Structured JSON', 'GST Schema Validation', 'Instant Excel Export'],
+          highlights: [
+            'Drag-and-drop Streamlit interface engineered for rapid multi-invoice document ingestion.',
+            'Deterministic schema enforcement utilizing Gemini API structured JSON outputs for reliable extraction.',
+            'Automated line-item and GST field validation with instant browser-side Excel spreadsheet export.'
+          ]
+        },
+        {
+          id: 'ai-automation-async-workflow-lab',
+          title: 'AI Automation & Async Workflow Lab',
+          repo: 'madhavanvijayasundar-del',
+          categories: ['Automation', 'Agentic AI'],
+          link: 'https://github.com/madhavanvijayasundar-del',
+          summary: 'Low-latency event-driven AI automations connecting LLMs to real business systems, container workflows, and async Python APIs.',
+          tags: ['Python Asyncio', 'n8n', 'Docker', 'LLMOps', 'REST APIs'],
+          workflow: ['Webhook Event', 'n8n + Async Python', 'LLM Tool Dispatch', 'Dockerized Delivery'],
+          highlights: [
+            'Event-driven orchestration combining n8n webhooks, LLM nodes, and external REST API integrations.',
+            'Concurrent async Python pipelines and reproducible Dockerized service deployments.',
+            'Applied algorithmic problem-solving and LLM request concurrency / latency optimization.'
+          ]
+        }
+      ];
+
+      /* -------------------------------------------------------
+         2. THEME TOGGLE (Dark Default + localStorage)
+      -------------------------------------------------------- */
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function syncThemeMeta() {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', isDark ? '#090d16' : '#f8fafc');
+        }
+      }
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('maddy-portfolio-theme', isDark ? 'dark' : 'light');
+          } catch (e) {
+            // Safe fallback when storage is restricted
+          }
+          syncThemeMeta();
+        });
+      }
+      syncThemeMeta();
+
+      /* -------------------------------------------------------
+         3. MOBILE DRAWER MENU
+      -------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const closeMenuIcon = document.getElementById('close-menu-icon');
+
+      function setMobileMenu(open) {
+        if (!mobileDrawer || !mobileMenuBtn) return;
+        mobileDrawer.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (hamburgerIcon) hamburgerIcon.classList.toggle('hidden', open);
+        if (closeMenuIcon) closeMenuIcon.classList.toggle('hidden', !open);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = !mobileDrawer.classList.contains('hidden');
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      /* -------------------------------------------------------
+         4. INTERACTIVE TERMINAL TAB SWITCHER
+      -------------------------------------------------------- */
+      const terminalTabs = document.querySelectorAll('.terminal-tab');
+      const panelJson = document.getElementById('terminal-panel-json');
+      const panelSh = document.getElementById('terminal-panel-sh');
+
+      terminalTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-terminal-tab');
+          terminalTabs.forEach(function (btn) {
+            const active = btn.getAttribute('data-terminal-tab') === target;
+            btn.setAttribute('aria-selected', String(active));
+            btn.className = active
+              ? 'terminal-tab px-2.5 py-1 rounded-md font-mono text-xs font-medium bg-indigo-500/20 text-cyan-300 border border-indigo-500/40 transition-all'
+              : 'terminal-tab px-2.5 py-1 rounded-md font-mono text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+          });
+          if (panelJson && panelSh) {
+            panelJson.classList.toggle('hidden', target !== 'json');
+            panelSh.classList.toggle('hidden', target !== 'sh');
+          }
+        });
+      });
+
+      /* -------------------------------------------------------
+         5. TOAST & CLIPBOARD UTILITY (execCommand safe)
+      -------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, label) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.top = '-9999px';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, tempInput.value.length);
+          const succeeded = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          if (succeeded) {
+            showToast((label || 'Text') + ' copied: ' + text);
+          } else {
+            showToast('Copy manually: ' + text);
+          }
+        } catch (err) {
+          showToast('Copy manually: ' + text);
+        }
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const text = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-copy-label');
+          if (text) copyToClipboard(text, label);
+        });
+      });
+
+      /* -------------------------------------------------------
+         6. PROJECTS RENDERING & CATEGORY FILTERING
+      -------------------------------------------------------- */
+      const projectsGrid = document.getElementById('projects-grid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      let activeCategory = 'All';
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderProjects(category) {
+        if (!projectsGrid) return;
+        const filtered = category === 'All'
+          ? PROJECTS
+          : PROJECTS.filter(function (p) { return p.categories.indexOf(category) !== -1; });
+
+        projectsGrid.innerHTML = filtered.map(function (project) {
+          const categoryBadges = project.categories.map(function (cat) {
+            return '<span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-medium bg-indigo-500/10 text-indigo-700 dark:text-cyan-300 border border-indigo-500/20 dark:border-cyan-500/25">' + escapeHtml(cat) + '</span>';
+          }).join('');
+
+          const tagPills = project.tags.map(function (tag) {
+            return '<span class="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-slate-100 dark:bg-[#090d16] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800">' + escapeHtml(tag) + '</span>';
+          }).join('');
+
+          return (
+            '<article class="group flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-500/50 dark:hover:border-cyan-400/50 shadow-sm hover:shadow-glowIndigo transition-all duration-300">' +
+              '<div>' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' + categoryBadges + '</div>' +
+                  '<span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 truncate max-w-[200px]">' + escapeHtml(project.repo) + '</span>' +
+                '</div>' +
+                '<h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">' +
+                  escapeHtml(project.title) +
+                '</h3>' +
+                '<p class="mt-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">' +
+                  escapeHtml(project.summary) +
+                '</p>' +
+                '<div class="mt-5 flex flex-wrap gap-1.5">' + tagPills + '</div>' +
+              '</div>' +
+              '<div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">' +
+                '<button type="button" data-open-modal="' + escapeHtml(project.id) + '" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:text-indigo-500 dark:hover:text-cyan-300 transition-colors">' +
+                  '<span>Architecture &amp; Details</span>' +
+                  '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>' +
+                '</button>' +
+                '<a href="' + escapeHtml(project.link) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#090d16] text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500/60 dark:hover:border-cyan-400/60 transition-colors">' +
+                  '<span>View on GitHub</span>' +
+                  '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        // Bind modal buttons after rendering
+        projectsGrid.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const projectId = btn.getAttribute('data-open-modal');
+            openProjectModal(projectId);
+          });
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-filter') || 'All';
+          filterButtons.forEach(function (b) {
+            const isSelected = b.getAttribute('data-filter') === activeCategory;
+            b.className = isSelected
+              ? 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-indigo-600 text-white shadow-sm'
+              : 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-indigo-500/50';
+          });
+          renderProjects(activeCategory);
+        });
+      });
+
+      renderProjects('All');
+
+      /* -------------------------------------------------------
+         7. PROJECT ARCHITECTURE MODAL
+      -------------------------------------------------------- */
+      const modalEl = document.getElementById('project-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close');
+      const modalCloseFooterBtn = document.getElementById('modal-close-footer');
+      const modalCategories = document.getElementById('modal-categories');
+      const modalTitle = document.getElementById('modal-title');
+      const modalRepo = document.getElementById('modal-repo');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalWorkflow = document.getElementById('modal-workflow');
+      const modalHighlights = document.getElementById('modal-highlights');
+      const modalTags = document.getElementById('modal-tags');
+      const modalGithubLink = document.getElementById('modal-github-link');
+
+      function openProjectModal(projectId) {
+        const project = PROJECTS.find(function (p) { return p.id === projectId; });
+        if (!project || !modalEl) return;
+
+        modalCategories.innerHTML = project.categories.map(function (cat) {
+          return '<span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-medium bg-indigo-500/15 text-indigo-700 dark:text-cyan-300 border border-indigo-500/25">' + escapeHtml(cat) + '</span>';
+        }).join('');
+
+        modalTitle.textContent = project.title;
+        modalRepo.textContent = 'github.com/madhavanvijayasundar-del/' + (project.repo === 'madhavanvijayasundar-del' ? '' : project.repo);
+        modalSummary.textContent = project.summary;
+
+        modalWorkflow.innerHTML = project.workflow.map(function (step, index) {
+          const arrow = index < project.workflow.length - 1
+            ? '<span class="text-slate-400 dark:text-slate-600">→</span>'
+            : '';
+          return '<span class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-200">' + escapeHtml(step) + '</span>' + arrow;
+        }).join('');
+
+        modalHighlights.innerHTML = project.highlights.map(function (item) {
+          return (
+            '<li class="flex items-start gap-2.5 leading-relaxed">' +
+              '<span class="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-500 shrink-0"></span>' +
+              '<span>' + escapeHtml(item) + '</span>' +
+            '</li>'
+          );
+        }).join('');
+
+        modalTags.innerHTML = project.tags.map(function (tag) {
+          return '<span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#090d16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">' + escapeHtml(tag) + '</span>';
+        }).join('');
+
+        modalGithubLink.setAttribute('href', project.link);
+
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        // Trigger transition on next animation frame
+        requestAnimationFrame(function () {
+          modalEl.classList.add('modal-open');
+        });
+      }
+
+      function closeProjectModal() {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        modalEl.classList.remove('modal-open');
+        setTimeout(function () {
+          modalEl.classList.add('hidden');
+          modalEl.classList.remove('flex');
+          document.body.style.overflow = '';
+        }, 180);
+      }
+
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectModal);
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+      if (modalCloseFooterBtn) modalCloseFooterBtn.addEventListener('click', closeProjectModal);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          setMobileMenu(false);
+        }
+      });
+
+      /* -------------------------------------------------------
+         8. STATIC-FRIENDLY MAILTO FORM HANDLER
+      -------------------------------------------------------- */
+      const contactForm = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('sender-name');
+          const emailInput = document.getElementById('sender-email');
+          const msgInput = document.getElementById('sender-message');
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          const email = emailInput ? emailInput.value.trim() : '';
+          const message = msgInput ? msgInput.value.trim() : '';
+
+          if (!name || !email || !message) {
+            if (formError) {
+              formError.textContent = 'Please fill in your name, email address, and message before composing.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (formError) {
+              formError.textContent = 'Please enter a valid email address.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (formError) formError.classList.add('hidden');
+
+          const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+          const body = encodeURIComponent(
+            'Hi Madhavan,\n\n' +
+            message +
+            '\n\n---\nFrom: ' + name +
+            '\nReply Email: ' + email
+          );
+
+          const mailtoUrl = 'mailto:madhavanvijayasundar@gmail.com?subject=' + subject + '&body=' + body;
+          showToast('Opening your email draft to Madhavan...');
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      /* -------------------------------------------------------
+         9. SCROLL REVEAL (IntersectionObserver)
+      -------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* -------------------------------------------------------
+         10. ACTIVE NAVBAR LINK HIGHLIGHTING ON SCROLL
+      -------------------------------------------------------- */
+      const trackedSections = ['projects', 'stack', 'experience', 'credentials', 'contact']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function updateActiveNav(activeId) {
+        document.querySelectorAll('.nav-link').forEach(function (link) {
+          const isMatch = link.getAttribute('data-nav') === activeId;
+          if (isMatch) {
+            link.classList.add('text-indigo-600', 'dark:text-cyan-400', 'bg-indigo-500/10', 'dark:bg-cyan-500/10');
+            link.classList.remove('text-slate-600', 'dark:text-slate-300');
+          } else {
+            link.classList.remove('text-indigo-600', 'dark:text-cyan-400', 'bg-indigo-500/10', 'dark:bg-cyan-500/10');
+            link.classList.add('text-slate-600', 'dark:text-slate-300');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window && trackedSections.length > 0) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              updateActiveNav(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        trackedSections.forEach(function (section) {
+          navObserver.observe(section);
+        });
+      }
+
+      /* -------------------------------------------------------
+         11. BACK TO TOP BUTTON
+      -------------------------------------------------------- */
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
