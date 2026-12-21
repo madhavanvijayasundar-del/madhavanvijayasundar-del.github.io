@@ -3,337 +3,507 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Invoice Gateway Audit — 20-Page Micro-Chunk iPhone 15 Runbook</title>
+  <title>Invoice Gateway Security Audit — Final Mobile Runbook</title>
   <style>
     :root {
-      --bg: #050914;
-      --panel: #0c1528;
-      --panel2: #152340;
-      --line: #23375c;
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel2: #162238;
+      --line: #253652;
       --ink: #f8fafc;
       --muted: #94a3b8;
 
-      --speak-bg: rgba(168, 85, 247, 0.17);
-      --speak-bd: #a855f7;
-      --speak-tx: #f3e8ff;
-
-      --click-bg: rgba(249, 115, 22, 0.17);
-      --click-bd: #f97316;
-      --click-tx: #ffedd5;
-
-      --pause-bg: rgba(234, 179, 8, 0.17);
-      --pause-bd: #eab308;
-      --pause-tx: #fef9c3;
-
-      --del-bg: rgba(239, 68, 68, 0.19);
-      --del-bd: #ef4444;
-      --del-tx: #fecaca;
-
-      --type-bg: rgba(16, 185, 129, 0.17);
-      --type-bd: #10b981;
-      --type-tx: #d1fae5;
-
-      --ver-bg: rgba(6, 182, 212, 0.17);
-      --ver-bd: #06b6d4;
-      --ver-tx: #cffafe;
-
-      --save-bg: rgba(59, 130, 246, 0.2);
-      --save-bd: #3b82f6;
-      --save-tx: #dbeafe;
-
-      --keep-bg: #0f172a;
+      --keep-bg: #111827;
       --keep-tx: #94a3b8;
+      --keep-bd: #475569;
 
-      --fs: 15px;
-      --cfs: 12.5px;
+      --rem-bg: rgba(239, 68, 68, 0.17);
+      --rem-tx: #fecaca;
+      --rem-bd: #ef4444;
+
+      --add-bg: rgba(16, 185, 129, 0.17);
+      --add-tx: #d1fae5;
+      --add-bd: #10b981;
+
+      --dup-bg: rgba(56, 189, 248, 0.17);
+      --dup-tx: #e0f2fe;
+      --dup-bd: #38bdf8;
+
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-tx: #fef3c7;
+      --warn-bd: #f59e0b;
+
+      --say-bg: rgba(168, 85, 247, 0.14);
+      --say-tx: #f3e8ff;
+      --say-bd: #a855f7;
+
+      --beat-bg: rgba(192, 132, 252, 0.12);
+      --beat-tx: #e9d5ff;
+
+      --fs: clamp(14.5px, 2.6vw, 16px);
+      --cfs: clamp(12px, 2.2vw, 13.5px);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
-      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
-      background: var(--bg); color: var(--ink);
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      font-size: var(--fs); line-height: 1.5;
+      font-size: var(--fs);
+      line-height: 1.5;
+      scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
     }
-    body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 
-    /* STICKY TOP HUD */
+    body { padding-bottom: 84px; }
+
     .hud {
-      position: sticky; top: 0; z-index: 400;
-      background: rgba(5, 9, 20, 0.97);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: rgba(7, 11, 20, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: calc(8px + env(safe-area-inset-top)) 10px 7px;
+      padding: 8px 10px 6px 10px;
     }
-    .hud-inner { max-width: 860px; margin: 0 auto; }
-    .hud-r1 { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
-    .clock-box { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .hud-inner { max-width: 900px; margin: 0 auto; }
+    .hud-r1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .clock-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .clock {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px; font-weight: 900; padding: 4px 8px; border-radius: 8px;
-      background: #17233b; border: 1px solid #334155; color: #fbbf24;
-      min-width: 62px; text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #172136;
+      border: 1px solid #334155;
+      color: #fbbf24;
+      min-width: 62px;
+      text-align: center;
     }
-    .clock.safe { color: #34d399; border-color: #10b981; background: rgba(16,185,129,0.22); }
-    .clock.hot  { color: #fb7185; border-color: #ef4444; background: rgba(239,68,68,0.28); }
+    .clock.safe { color: #34d399; border-color: #10b981; background: rgba(16,185,129,0.16); }
+    .clock.hot  { color: #fb7185; border-color: #ef4444; background: rgba(239,68,68,0.22); }
+
+    .zone { font-size: 11px; font-weight: 800; color: #38bdf8; white-space: nowrap; }
 
     .pulse-pill {
-      font-size: 10.5px; font-weight: 900; padding: 4px 7px; border-radius: 999px;
-      background: #162238; border: 1px solid #334155; color: #94a3b8;
-      transition: all 0.18s ease; white-space: nowrap;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #162238;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      transition: all 0.2s ease;
+      white-space: nowrap;
     }
     .pulse-pill.speak {
-      background: rgba(168, 85, 247, 0.55); border-color: #d8b4fe; color: #fff;
-      transform: scale(1.05); box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+      background: rgba(168, 85, 247, 0.35);
+      border-color: #c084fc;
+      color: #fff;
+      transform: scale(1.04);
     }
 
     .btn {
-      appearance: none; border: 1px solid var(--line); background: var(--panel2);
-      color: var(--ink); border-radius: 8px; padding: 6px 8px;
-      font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; line-height: 1.1;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.15;
     }
-    .btn:active { transform: scale(0.95); }
+    .btn:active { transform: scale(0.96); }
     .btn.on  { background: #38bdf8; color: #04131f; border-color: #38bdf8; }
     .btn.go  { background: #10b981; color: #03150e; border-color: #10b981; }
-    .btn.amb { background: rgba(245,158,11,0.28); color: #fde68a; border-color: #f59e0b; }
-    .btn.red { background: rgba(239,68,68,0.36); color: #fecaca; border-color: #ef4444; }
-    .btn.sos { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; border-color: #f472b6; }
+    .btn.amb { background: rgba(245,158,11,0.24); color: #fde68a; border-color: #f59e0b; }
 
-    .hud-r2 { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 6px; }
-    .jump-sel {
-      flex: 1; min-width: 0; background: #0d172b; color: #e2e8f0; border: 1px solid #2b436e;
-      border-radius: 8px; padding: 5px 8px; font-size: 12px; font-weight: 800;
+    .hud-r2 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
-    .prog-track { height: 5px; width: 100%; background: #14213b; border-radius: 999px; overflow: hidden; margin-top: 6px; border: 1px solid #1f3358; }
-    .prog-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #10b981, #06b6d4, #a855f7); transition: width 0.25s ease; }
+    .hud-r2::-webkit-scrollbar { display: none; }
 
-    /* PAGES */
-    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 12px 10px 20px; }
-    .page {
-      display: none; background: var(--panel); border: 1px solid var(--line);
-      border-radius: 15px; overflow: hidden; margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    .pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .page.active { display: block; }
-    body.show-all .page { display: block; }
+    .pill:hover { border-color: #38bdf8; color: #fff; }
 
-    .pg-head {
-      background: linear-gradient(90deg, #12203b, #1a2e52);
-      border-bottom: 1px solid var(--line); padding: 11px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
-    .pg-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-      background: rgba(56,189,248,0.2); border: 1px solid #38bdf8; color: #bae6fd; white-space: nowrap;
-    }
-    .pg-title { margin: 0; font-size: 1.02em; font-weight: 900; color: #fff; line-height: 1.28; flex: 1; min-width: 170px; }
-    .pg-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;
-      background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #a7f3d0; white-space: nowrap;
-    }
-    .pg-time.t-prep { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fecaca; }
-    .pg-time.t-end  { background: rgba(168,85,247,0.26); border-color: #a855f7; color: #e9d5ff; }
-    .pg-body { padding: 12px; }
-
-    /* MICRO-CHUNK WRAPPER (MAX 4-6 LINES PER CHUNK!) */
-    .chunk {
-      background: #081020; border: 1px solid #1f3358; border-radius: 11px;
-      padding: 10px; margin-bottom: 10px;
-    }
-    .chunk:last-child { margin-bottom: 0; }
-    .chunk-hd {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
-      margin-bottom: 7px; padding-bottom: 6px; border-bottom: 1px solid #192b4c;
-    }
-    .chunk-title { font-size: 0.92em; font-weight: 900; color: #fff; }
-    .chunk-sec {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-      background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #6ee7b7; white-space: nowrap;
-    }
-
-    /* ACTION BLOCKS */
-    .act-blk {
-      border-radius: 9px; padding: 8.5px 10px; margin-bottom: 8px;
-      border: 1px solid transparent; border-left-width: 5px; font-size: 0.91em;
-    }
-    .act-blk:last-child { margin-bottom: 0; }
-    .act-blk .lbl {
-      display: inline-block; font-size: 10px; font-weight: 900; text-transform: uppercase;
-      letter-spacing: 0.4px; padding: 2px 7px; border-radius: 999px; margin-bottom: 4px;
-    }
-    .b-speak { background: var(--speak-bg); border-color: rgba(168,85,247,0.45); border-left-color: var(--speak-bd); color: var(--speak-tx); }
-    .b-speak .lbl { background: #a855f7; color: #fff; }
-    .b-click { background: var(--click-bg); border-color: rgba(249,115,22,0.45); border-left-color: var(--click-bd); color: var(--click-tx); }
-    .b-click .lbl { background: #f97316; color: #1c0a00; }
-    .b-pause { background: var(--pause-bg); border-color: rgba(234,179,8,0.45); border-left-color: var(--pause-bd); color: var(--pause-tx); }
-    .b-pause .lbl { background: #eab308; color: #1c1400; }
-    .b-ver { background: var(--ver-bg); border-color: rgba(6,182,212,0.45); border-left-color: var(--ver-bd); color: var(--ver-tx); }
-    .b-ver .lbl { background: #06b6d4; color: #021d24; }
-    .b-save { background: var(--save-bg); border-color: rgba(59,130,246,0.5); border-left-color: var(--save-bd); color: var(--save-tx); }
-    .b-save .lbl { background: #3b82f6; color: #fff; }
+    .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 12px 10px; }
 
     .alert-red {
-      background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.55);
-      border-left: 5px solid #ef4444; border-radius: 10px; padding: 9px 11px;
-      margin-bottom: 9px; font-size: 0.88em; color: #fee2e2;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      border-left: 5px solid #ef4444;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88em;
+      color: #fee2e2;
     }
     .alert-red strong { color: #fca5a5; }
 
-    .pause-chip {
-      display: inline-block; background: rgba(234,179,8,0.25); border: 1px solid #eab308;
-      color: #fef08a; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 5px;
-      margin-left: 3px; vertical-align: middle;
+    .hero {
+      background: linear-gradient(145deg, #0f172a, #17253e);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 5px 0; font-size: 1.18em; color: #fff; line-height: 1.3; }
+    .hero .sub { margin: 0 0 10px 0; font-size: 0.84em; color: var(--muted); }
+
+    .color-key {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 640px) {
+      .color-key { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .ck {
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      line-height: 1.35;
+    }
+    .ck-keep { background: var(--keep-bg); color: #cbd5e1; border-color: var(--keep-bd); }
+    .ck-rem  { background: var(--rem-bg);  color: var(--rem-tx); border-color: var(--rem-bd); }
+    .ck-add  { background: var(--add-bg);  color: var(--add-tx); border-color: var(--add-bd); }
+    .ck-dup  { background: var(--dup-bg);  color: var(--dup-tx); border-color: var(--dup-bd); }
+
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px 0; }
+
+    .tbl-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #22324d;
+      border-radius: 10px;
+      background: #0a101d;
+    }
+    .map-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .map-table th, .map-table td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #1b2840;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    .map-table th {
+      background: #142038;
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .map-table tr:last-child td { border-bottom: none; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
+    @media (min-width: 560px) {
+      .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .ts-item {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--warn-tx);
+    }
+    .ts-item strong { color: #fbbf24; display: block; margin-bottom: 2px; }
+
+    .sec { margin-top: 18px; scroll-margin-top: 98px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease;
+    }
+    .card.done { opacity: 0.38; }
+
+    .card-head {
+      background: #142138;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-head h2 { margin: 0; font-size: 0.98em; font-weight: 800; color: #fff; line-height: 1.3; }
+    .head-right { display: flex; align-items: center; gap: 6px; }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .t-prep  { background: rgba(239,68,68,0.18);  color: #fecaca; border: 1px solid #ef4444; }
+    .t-py    { background: rgba(56,189,248,0.18); color: #bae6fd; border: 1px solid #38bdf8; }
+    .t-infra { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid #f59e0b; }
+    .t-run   { background: rgba(16,185,129,0.18); color: #a7f3d0; border: 1px solid #10b981; }
+    .t-pro   { background: rgba(168,85,247,0.22); color: #e9d5ff; border: 1px solid #a855f7; }
+
+    .done-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #0b1220;
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .done-lbl input { width: 15px; height: 15px; margin: 0; accent-color: #10b981; }
+    .card-body { padding: 12px; }
+
+    .say-box {
+      background: var(--say-bg);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-left: 4px solid var(--say-bd);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 0.92em;
+      color: var(--say-tx);
+    }
+    .say-box .k {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #d8b4fe;
+      display: block;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
     }
 
-    /* STORY & GRIDS */
-    .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
-    .rc { background: #081020; border: 1px solid #24385c; border-top: 3px solid #38bdf8; border-radius: 9px; padding: 8px; font-size: 11.5px; line-height: 1.35; }
-    .rc b { display: block; color: #fff; font-size: 12px; margin-bottom: 2px; }
-    .rc.r2 { border-top-color: #ef4444; }
-    .rc.r3 { border-top-color: #10b981; }
-    .rc.r4 { border-top-color: #a855f7; }
-
-    .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
-    @media (min-width: 600px) { .legend { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .lg { border-radius: 9px; padding: 7px 8px; font-size: 11px; font-weight: 800; border: 1px solid transparent; line-height: 1.3; }
-    .lg span { display: block; font-weight: 600; opacity: 0.9; font-size: 10.5px; margin-top: 1px; }
-    .lg-speak { background: var(--speak-bg); border-color: var(--speak-bd); color: var(--speak-tx); }
-    .lg-click { background: var(--click-bg); border-color: var(--click-bd); color: var(--click-tx); }
-    .lg-pause { background: var(--pause-bg); border-color: var(--pause-bd); color: var(--pause-tx); }
-    .lg-del   { background: var(--del-bg);   border-color: var(--del-bd);   color: var(--del-tx); }
-    .lg-type  { background: var(--type-bg);  border-color: var(--type-bd);  color: var(--type-tx); }
-    .lg-ver   { background: var(--ver-bg);   border-color: var(--ver-bd);   color: var(--ver-tx); }
-    .lg-save  { background: var(--save-bg);  border-color: var(--save-bd);  color: var(--save-tx); }
-    .lg-keep  { background: var(--keep-bg);  border-color: #475569;          color: #cbd5e1; }
-
-    .story-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin: 8px 0; }
-    @media (min-width: 600px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .station { background: #081020; border: 1px solid #223558; border-radius: 10px; padding: 9px; border-top: 3.5px solid #38bdf8; font-size: 12px; }
-    .station.st-1 { border-top-color: #f97316; }
-    .station.st-2 { border-top-color: #a855f7; }
-    .station.st-3 { border-top-color: #10b981; }
-    .station.st-4 { border-top-color: #eab308; }
-    .station.st-5 { border-top-color: #06b6d4; }
-    .station h3 { margin: 0 0 4px; font-size: 12.5px; color: #fff; }
-    .station b.bad  { color: #fca5a5; }
-    .station b.good { color: #6ee7b7; }
-    .station b.num  { color: #67e8f9; }
-
-    .ide-map {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #050811; border: 1px solid #263a5e; border-radius: 10px; padding: 8px;
-      margin-top: 8px; font-size: 11.5px; text-align: center;
+    .micro-bar {
+      background: #0c1424;
+      border: 1px solid #22324f;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.86em;
+      color: #cbd5e1;
     }
-    @media (min-width: 600px) { .ide-map { grid-template-columns: 1fr 1.8fr 1fr 0.55fr; } }
-    .ide-box { border-radius: 8px; padding: 7px 6px; font-weight: 800; line-height: 1.3; }
-    .ide-l { background: rgba(249,115,22,0.16); border: 1px solid #f97316; color: #ffedd5; }
-    .ide-c { background: rgba(16,185,129,0.16); border: 1px solid #10b981; color: #d1fae5; }
-    .ide-r { background: rgba(6,182,212,0.16);  border: 1px solid #06b6d4; color: #cffafe; }
-    .ide-d { background: rgba(168,85,247,0.2);  border: 1px solid #a855f7; color: #f3e8ff; }
+    .micro-bar strong { color: #38bdf8; }
 
-    /* CODE ACTION SHEETS */
+    .guard {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245,158,11,0.45);
+      border-left: 4px solid var(--warn-bd);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.85em;
+      color: var(--warn-tx);
+      margin-top: 9px;
+    }
+    .guard strong { color: #fbbf24; }
+
     .sheet {
-      border: 1px solid #24385c; border-radius: 9px; overflow: hidden;
-      background: #050a12; margin: 6px 0 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--cfs);
+      border: 1px solid #233450;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #070c16;
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: var(--cfs);
     }
-    .row { display: grid; grid-template-columns: 30px 42px minmax(0, 1fr); align-items: stretch; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .sheet-top {
+      background: #0d1627;
+      border-bottom: 1px solid #1e2e49;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 28px 44px minmax(0, 1fr);
+      align-items: stretch;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
     .row:last-child { border-bottom: none; }
-    .ln { padding: 4.5px 4px; text-align: right; font-size: 11px; color: #64748b; border-right: 1px solid rgba(255,255,255,0.06); user-select: none; }
-    .act {
-      padding: 4.5px 2px; text-align: center; font-family: -apple-system, sans-serif;
-      font-size: 9px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      border-right: 1px solid rgba(255,255,255,0.06); user-select: none;
+
+    .ln {
+      padding: 5px 4px;
+      text-align: right;
+      font-size: 11px;
+      color: #64748b;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      user-select: none;
     }
-    .cd { padding: 4.5px 8px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+    .act {
+      padding: 5px 2px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      user-select: none;
+    }
+    .cd {
+      padding: 5px 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .r-say {
+      display: block;
+      background: var(--beat-bg);
+      border-left: 4px solid var(--say-bd);
+      border-bottom: 1px solid rgba(168,85,247,0.22);
+      padding: 6px 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 12px;
+      color: var(--beat-tx);
+    }
+    .r-say strong { color: #d8b4fe; }
+
+    .tip {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      vertical-align: middle;
+    }
+    .fix-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      vertical-align: middle;
+    }
+
     .r-keep { background: var(--keep-bg); color: var(--keep-tx); }
     .r-keep .act { color: #64748b; }
-    .r-rem  { background: var(--del-bg); color: var(--del-tx); border-left: 4px solid var(--del-bd); }
+
+    .r-rem { background: var(--rem-bg); color: var(--rem-tx); border-left: 4px solid var(--rem-bd); }
     .r-rem .act { color: #fca5a5; }
-    .r-rem .cd  { text-decoration: line-through; text-decoration-color: rgba(248,113,113,0.85); }
-    .r-add  { background: var(--type-bg); color: var(--type-tx); border-left: 4px solid var(--type-bd); }
+    .r-rem .cd { text-decoration: line-through; text-decoration-color: rgba(248,113,113,0.75); }
+
+    .r-add { background: var(--add-bg); color: var(--add-tx); border-left: 4px solid var(--add-bd); }
     .r-add .act { color: #6ee7b7; }
-    .r-add .cd  { font-weight: 600; }
+    .r-add .cd { font-weight: 600; }
+
+    .r-dup { background: var(--dup-bg); color: var(--dup-tx); border-left: 4px solid var(--dup-bd); }
+    .r-dup .act { color: #7dd3fc; }
+    .r-dup .cd { font-weight: 600; }
+
+    body.only-touch .r-keep { display: none; }
+    body.only-final .r-rem  { display: none; }
+    body.hide-beats .r-say  { display: none; }
 
     pre.cmd {
-      margin: 6px 0 8px; padding: 9px 10px; background: #040810;
-      border: 1px solid #1e375c; border-left: 4px solid #10b981; border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--cfs);
-      color: #d1fae5; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
-    }
-
-    /* COLLAPSIBLE 100% COMPLETE FINAL FILE VIEWER (ZERO MISSING LINES!) */
-    details.fullfile {
-      margin-top: 9px; border: 1px solid #2b4570; border-radius: 10px; background: #070d1b; overflow: hidden;
-    }
-    details.fullfile summary {
-      padding: 8px 11px; font-size: 12px; font-weight: 900; color: #7dd3fc;
-      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
-      background: #0e1a33;
-    }
-    details.fullfile summary::-webkit-details-marker { display: none; }
-    details.fullfile pre {
-      margin: 0; padding: 9px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px; line-height: 1.45; color: #e2e8f0; white-space: pre-wrap; word-break: break-word;
-      border-top: 1px solid #1e3154;
+      margin: 6px 0 0 0;
+      padding: 9px 10px;
+      background: #040810;
+      border: 1px solid #1e3557;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: var(--cfs);
+      color: #bae6fd;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     code.i {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(255,255,255,0.13); padding: 1px 5px; border-radius: 4px;
-      font-size: 0.9em; color: #bae6fd; word-break: break-word;
+      background: rgba(255,255,255,0.11);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #bae6fd;
+      word-break: break-word;
     }
 
-    .chk-list { list-style: none; padding: 0; margin: 6px 0 0; }
-    .chk-list li {
-      display: flex; align-items: flex-start; gap: 9px;
-      background: #081020; border: 1px solid #1e3154; border-radius: 9px;
-      padding: 8px 10px; margin-bottom: 6px; font-size: 0.89em; color: #e2e8f0;
-    }
-    .chk-list li input { width: 19px; height: 19px; margin-top: 2px; accent-color: #10b981; flex-shrink: 0; }
+    ul.chk { margin: 6px 0 0 0; padding-left: 18px; }
+    ul.chk li { margin-bottom: 6px; font-size: 0.9em; color: #e2e8f0; }
 
-    /* PINNED BOTTOM THUMB NAV BAR */
-    .nav-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
-      background: rgba(7, 12, 26, 0.97);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid #263c66;
-      padding: 9px 12px calc(10px + env(safe-area-inset-bottom));
+    .footer-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
     }
-    .nav-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1.35fr; gap: 8px; align-items: center; }
-    .nav-btn {
-      appearance: none; border-radius: 11px; padding: 11px 12px;
-      font-size: 14px; font-weight: 900; cursor: pointer; border: 1px solid transparent;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .nav-btn:active { transform: scale(0.97); }
-    .nav-prev { background: #14223d; border-color: #2c4470; color: #e2e8f0; }
-    .nav-prev:disabled { opacity: 0.35; cursor: not-allowed; }
-    .nav-next { background: linear-gradient(135deg, #10b981, #06b6d4); color: #031518; border-color: #34d399; }
-    .nav-next:disabled { opacity: 0.45; cursor: not-allowed; }
-    .nav-cnt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 900; color: #7dd3fc; text-align: center; padding: 0 4px; white-space: nowrap; }
-    body.show-all .nav-bar { display: none; }
-
-    /* SOS MODAL */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; z-index: 900;
-      background: rgba(2, 6, 15, 0.86); backdrop-filter: blur(6px);
-      align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal { background: #0f172a; border: 2px solid #ec4899; border-radius: 16px; max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 14px; }
-    .modal h3 { margin: 0 0 8px; color: #f9a8d4; font-size: 1.05em; display: flex; justify-content: space-between; align-items: center; }
   </style>
 </head>
 <body>
 
-  <!-- STICKY TOP HUD -->
+  <!-- STICKY HUD -->
   <header class="hud">
     <div class="hud-inner">
       <div class="hud-r1">
@@ -341,542 +511,481 @@
           <div id="clk" class="clock">00:00</div>
           <button id="tBtn" class="btn go" onclick="toggleTimer()">▶ Start</button>
           <button class="btn" onclick="resetTimer()" title="Reset Clock">↺</button>
-          <span id="pulse" class="pulse-pill">🎙️ 5s Beat</span>
-          <button id="typeBtn" class="btn" onclick="toggleTypeGuard()" title="Tap before typing a chunk (warns at 28s so you NEVER cross 45s!)">⏱️ 0s</button>
+          <span id="zone" class="zone">OPEN &lt;2m</span>
+          <span id="pulse" class="pulse-pill">🎙️ 6s Beat</span>
         </div>
         <div style="display:flex; gap:4px; align-items:center;">
-          <button id="modeBtn" class="btn on" onclick="toggleViewMode()">📄 All</button>
-          <button class="btn sos" onclick="toggleSOS()">🩹 SOS</button>
           <button class="btn" onclick="chFs(-1)">A−</button>
           <button class="btn" onclick="chFs(1)">A+</button>
+          <button id="wBtn" class="btn" onclick="toggleWake()" title="Keep Screen Awake">☀ Wake</button>
         </div>
       </div>
-      <div class="hud-r2">
-        <select id="jumpSel" class="jump-sel" onchange="goPage(Number(this.value))"></select>
-        <button id="scBtn" class="btn" onclick="addShortcut()" title="Non-C/V/S shortcuts (max 10)">⌨️ 0/10</button>
-      </div>
-      <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+
+      <nav class="hud-r2">
+        <a class="pill" href="#prep">0. Mac Prep</a>
+        <a class="pill" href="#open">1. Open &lt;90s</a>
+        <a class="pill" href="#p1">2. Logs+Viewer</a>
+        <a class="pill" href="#p2">3. 3 Benchmarks</a>
+        <a class="pill" href="#f1">F1 nginx.conf</a>
+        <a class="pill" href="#f2">F2 auth.py</a>
+        <a class="pill" href="#f3">F3 validation</a>
+        <a class="pill" href="#f4">F4 storage.py</a>
+        <a class="pill" href="#f5">F5 rate_limit</a>
+        <a class="pill" href="#f6">F6 main.py</a>
+        <a class="pill" href="#f7">F7 test_sec</a>
+        <a class="pill" href="#verify">4. Verify+End</a>
+        <a class="pill" href="#pack">5. Package</a>
+      </nav>
     </div>
   </header>
 
   <main class="wrap">
 
-    <!-- ==================== PAGE 1 / 20 ==================== -->
-    <section class="page active" data-title="1/20 🧠 Story, Rules & Screen Map">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 1 / 20</span>
-        <h2 class="pg-title">🧠 Off-Camera: 60s Story, Rules &amp; Positron Map</h2>
-        <span class="pg-time t-prep">Study First</span>
+    <!-- HARD QC WALLS -->
+    <div class="alert-red">
+      <strong>HARD RECORDING RULES — OPEN THIS RUNBOOK ON IPHONE ONLY:</strong><br/>
+      1) <strong>Right Dock ON</strong> (auto-hide OFF), <strong>Clock Seconds ON</strong>, <strong>1 UI change</strong> (wallpaper/accent), <strong>Accessibility Inspector dot visible + window closed</strong>.<br/>
+      2) <strong>Mouse-first:</strong> Use <strong>File → Save</strong> in the top menu bar (NOT Cmd+S! Max 10 shortcuts total; announce any shortcut aloud).<br/>
+      3) <strong>Eyes-Closed WHERE:</strong> Name screen area + panel + exact element/line on every action. Pause <strong>1 full second</strong> after every click. Never say "this/here/that". Zero silences &ge; 15s (keep gaps &lt; 5s).<br/>
+      4) Never show/say AI tools, personal info, external notes, or chat apps on Mac.
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Invoice Gateway Security Audit — Final Live Runbook</h1>
+      <p class="sub">
+        Repo: <code class="i">invoice-gateway-service</code> (commit <code class="i">6d98347</code>) · Main App: <strong>Positron by Posit</strong> · Supporting: <strong>TextEdit</strong> (Goal Doc only) · Target: <strong>25–34 min</strong> (Safe inside 15:00–50:59; typing &lt; 35%).
+      </p>
+
+      <div class="color-key">
+        <div class="ck ck-keep">⬜ GRAY = KEEP<br/>Already in file. Leave untouched.</div>
+        <div class="ck ck-rem">🟥 RED = DELETE<br/>Select with mouse &amp; delete.</div>
+        <div class="ck ck-add">🟩 GREEN = TYPE<br/>Type calmly in Positron + speak.</div>
+        <div class="ck ck-dup">🟦 BLUE = SELF-COPY<br/>Copy YOUR Positron line &amp; tweak.</div>
       </div>
-      <div class="pg-body">
-        <div class="alert-red">
-          <strong>IPHONE 15 ONLY — NEVER OPEN ON YOUR MACBOOK WHILE RECORDING!</strong><br/>
-          Set iPhone <strong>Settings → Display &amp; Brightness → Auto-Lock → Never</strong> while recording. Every single typing box in this 20-page wizard is <strong>ONLY 3–6 short lines (10–25 seconds!)</strong> followed by a mandatory mouse break—making it <strong>impossible</strong> to ever violate the 45-second typing rule!
-        </div>
 
-        <div class="rule-grid">
-          <div class="rc"><b>⏱️ 22–28 Min Ideal</b>Do NOT stretch to 50m! Keep it crisp, natural, and complete inside 15:00–59:59.</div>
-          <div class="rc r2"><b>🛑 Max 25s Per Chunk!</b>Every code block is 3–6 tiny lines → then click <strong>File → Save</strong> or press Enter + read output!</div>
-          <div class="rc r3"><b>🖱️ Mouse + Free C/V/S</b>Use mouse File → Save &amp; Edit → Copy/Paste. Cmd+C/V/S do NOT count toward 10 shortcuts!</div>
-          <div class="rc r4"><b>👀 Notice Warnings Aloud</b>If any warning pops up (e.g., Problems tab), spot it &amp; explain why it's harmless!</div>
-        </div>
-
-        <div class="legend">
-          <div class="lg lg-speak">🟣 SPEAK<span>Read calmly in own voice.</span></div>
-          <div class="lg lg-click">🟠 CLICK (WHERE)<span>Area + panel + exact item!</span></div>
-          <div class="lg lg-pause">🟡 PAUSE 1s<span>Count "one-one-thousand".</span></div>
-          <div class="lg lg-del">🔴 DELETE<span>Highlight &amp; remove line.</span></div>
-          <div class="lg lg-type">🟢 TYPE (3–6 lines)<span>Tiny, zero-error chunks!</span></div>
-          <div class="lg lg-ver">🔵 VERIFY<span>Read exact printed output.</span></div>
-          <div class="lg lg-save">🟦 MOUSE SAVE<span>File → Save (resets 45s!).</span></div>
-          <div class="lg lg-keep">⬜ GRAY KEEP<span>Already in file — leave it!</span></div>
-        </div>
-
-        <div class="story-grid">
-          <div class="station st-1"><h3>1. Nginx Gate (<code class="i">nginx/nginx.conf</code>)</h3><b class="bad">Bug:</b> Trusts <code class="i">0.0.0.0/0</code> &amp; raw <code class="i">$http_x_forwarded_for</code>.<br/><b class="good">Fix:</b> <code class="i">127.0.0.1/32</code> &amp; <code class="i">$proxy_add_x_forwarded_for</code> (2 words!).</div>
-          <div class="station st-2"><h3>2. Bouncer (<code class="i">app/rate_limit.py</code>)</h3><b class="bad">Bug:</b> Trusts fake XFF, <code class="i">is_replay()</code> = False, unbounded cache (1,248 keys).<br/><b class="good">Fix:</b> Loopback trust + bounded <code class="i">OrderedDict</code> (≤1,000) → <b class="num">180/360 429s, 55/55 409s, peak 524</b>.</div>
-          <div class="station st-3"><h3>3. Seal Checker (<code class="i">app/auth.py</code>)</h3><b class="bad">Bug:</b> <code class="i">startswith()</code> lets 2-char sigs pass; <code class="i">==</code> leaks timing; no timestamp check.<br/><b class="good">Fix:</b> <code class="i">hmac.compare_digest</code> + 300s + scoped legacy → <b class="num">45/45 blocked, 0/210 legacy breaks</b>.</div>
-          <div class="station st-4"><h3>4. Form Inspector (<code class="i">app/validation.py</code>)</h3><b class="bad">Bug:</b> Ignores regex; allows traversal, negative, 0, and bool <code class="i">True</code>.<br/><b class="good">Fix:</b> <code class="i">INVOICE_ID_PATTERN.match</code> + exact <code class="i">type(amount)</code> → <b class="num">50/50 blocked</b> (vs Naive 30/50).</div>
-          <div class="station st-5" style="grid-column: 1 / -1;"><h3>5. Filing Cabinet (<code class="i">app/storage.py</code> + <code class="i">app/main.py</code>)</h3><b class="bad">Bug:</b> Raw <code class="i">os.path.join</code> causes 20 HTTP 500 path-escape errors. <b class="good">Fix:</b> Canonical <code class="i">Path.resolve()</code> containment + catch <code class="i">ValueError</code> as HTTP 400.</div>
-        </div>
-
-        <div class="ide-map">
-          <div class="ide-box ide-l">LEFT SIDEBAR<br/>Explorer &amp;<br/>Source Control</div>
-          <div class="ide-box ide-c">CENTER AREA<br/>Editor &amp; Data Viewer<br/>↓ BOTTOM: Console (&gt;&gt;&gt;) &amp; Terminal (%)</div>
-          <div class="ide-box ide-r">RIGHT PANE<br/>Variables<br/>(Table Icons)</div>
-          <div class="ide-box ide-d">FAR RIGHT<br/>macOS<br/>Dock</div>
-        </div>
+      <div class="filter-row">
+        <button id="vAll" class="btn on" onclick="setView('all')">🎨 All 4 Colors</button>
+        <button id="vTouch" class="btn" onclick="setView('touch')">⚡ Only Edits</button>
+        <button id="vFinal" class="btn" onclick="setView('final')">✅ Clean Final</button>
+        <button id="bToggle" class="btn on" onclick="toggleBeats()">🎙️ Voice Beats: ON</button>
       </div>
-    </section>
 
-    <!-- ==================== PAGE 2 / 20 ==================== -->
-    <section class="page" data-title="2/20 ✅ Phase 0: Off-Camera Pre-Flight">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 2 / 20</span>
-        <h2 class="pg-title">✅ Phase 0: Off-Camera Mac Pre-Flight (Tick ALL 8!)</h2>
-        <span class="pg-time t-prep">Before Record</span>
+      <div class="tbl-wrap">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>Step / File</th>
+              <th>What You Build or Change in Positron</th>
+              <th>Constraint / Symptom Proven</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Step 1 — Logs</strong></td>
+              <td>Run 4 baseline tests; load 1,260 access + 1,080 audit rows into Console &amp; <strong>Data Viewer</strong> (mouse-sort/scroll)</td>
+              <td>Isolates XFF spoofing, 45 short sigs, 55 replays, 50 bad payloads, 210 legacy ERP events</td>
+            </tr>
+            <tr>
+              <td><strong>Step 2 — 3 Benchmarks</strong></td>
+              <td>Run 3 competing pairs live in Console against all logged traffic</td>
+              <td>Proves 50/50 vs 30/50, 0/210 vs 210/210 legacy breaks, &le;1,000 keys &amp; &lt;5ms p99</td>
+            </tr>
+            <tr>
+              <td><strong>F1. nginx/nginx.conf</strong></td>
+              <td>Lines 13 &amp; 24: <code class="i">127.0.0.1/32</code> &amp; <code class="i">$proxy_add_x_forwarded_for</code></td>
+              <td>Stops spoofed XFF headers at proxy boundary</td>
+            </tr>
+            <tr>
+              <td><strong>F2. app/auth.py</strong></td>
+              <td>Constant-time <code class="i">hmac.compare_digest</code> + 300s timestamp + scoped legacy fallback</td>
+              <td>Blocks 45/45 forged sigs; 0% false rejections on 210 legacy ERP events</td>
+            </tr>
+            <tr>
+              <td><strong>F3. app/validation.py</strong></td>
+              <td>Lines 14–15: <code class="i">INVOICE_ID_PATTERN</code> regex + <code class="i">type(amount) not in (int, float) or amount &lt;= 0</code></td>
+              <td>Blocks nested traversal + boolean <code class="i">True</code>, zero, negative amounts</td>
+            </tr>
+            <tr>
+              <td><strong>F4. app/storage.py</strong></td>
+              <td>Lines 10–12: Canonical <code class="i">Path.resolve()</code> containment (<code class="i">base_path in target_path.parents</code>)</td>
+              <td>Defense-in-depth path-traversal block (CWE-22)</td>
+            </tr>
+            <tr>
+              <td><strong>F5. app/rate_limit.py</strong></td>
+              <td>Trusted-proxy IP check + bounded <code class="i">OrderedDict</code> TTL cache (&le;1,000 entries)</td>
+              <td>Throttles 180 spoofed burst calls + blocks 55/55 replays under 1,000 cap</td>
+            </tr>
+            <tr>
+              <td><strong>F6. app/main.py</strong></td>
+              <td>Line 59: Catch <code class="i">ValueError</code> as HTTP 400 right above <code class="i">OSError</code></td>
+              <td>Prevents unhandled 500 storage errors</td>
+            </tr>
+            <tr>
+              <td><strong>F7. tests/test_security.py</strong></td>
+              <td>Write 6 targeted security tests + run 10/10 suite + 2,340-event after-fix replay + report</td>
+              <td>10/10 tests pass + verified before/after replay metrics + Goal Doc comparison</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="pg-body">
-        <ul class="chk-list">
-          <li><input type="checkbox" /><div><strong>1. Reset Repo to Clean Baseline <code class="i">6d98347</code></strong> (run in Mac Terminal, confirm empty git status + both log files exist, then <strong>Quit Terminal</strong>):</div></li>
-        </ul>
-        <pre class="cmd">cd ~/Projects/invoice-gateway-service &amp;&amp; git reset --hard 6d98347 &amp;&amp; git clean -fd &amp;&amp; git status -s &amp;&amp; ls -lh logs/</pre>
-        <ul class="chk-list">
-          <li><input type="checkbox" /><div><strong>2. Clock Seconds ON:</strong> <em>System Settings → Control Center → Clock Options → Display time with seconds</em> = ON (check top-right menu bar).</div></li>
-          <li><input type="checkbox" /><div><strong>3. Dock on RIGHT Side:</strong> <em>System Settings → Desktop &amp; Dock</em> → Position = <strong>Right</strong>, Auto-hide = <strong>OFF</strong>.</div></li>
-          <li><input type="checkbox" /><div><strong>4. 1 UI Setting Changed:</strong> Change wallpaper, accent color, dark/light mode, or Positron theme from default.</div></li>
-          <li><input type="checkbox" /><div><strong>5. Accessibility Inspector Running:</strong> Launch it → confirm dot under Dock icon → press <code class="i">Cmd+W</code> to close its window (do NOT quit!).</div></li>
-          <li><input type="checkbox" /><div><strong>6. Privacy &amp; External Mouse:</strong> Logged into <code class="i">recorder</code>; Do Not Disturb ON; Finder Path Bar hidden; external mouse plugged in &amp; trackpad disabled.</div></li>
-          <li><input type="checkbox" /><div><strong>7. Positron Empty &amp; AI OFF:</strong> Disable AI/inline completions (<code class="i">Cmd+,</code>), click <em>File → Close Folder</em> (empty Welcome window, NOT green full-screen!), minimize Positron to right Dock.</div></li>
-          <li><input type="checkbox" /><div><strong>8. TextEdit Goal + Recorder Sync:</strong> Open ONLY your approved 2–3 sentence Goal in TextEdit (centered). Paste exact Goal into Recorder &amp; set Used Apps to <code class="i">Positron, TextEdit</code>. Quit Chrome, Slack, Mail, Notes, and Terminal!</div></li>
-        </ul>
-      </div>
-    </section>
 
-    <!-- ==================== PAGE 3 / 20 ==================== -->
-    <section class="page" data-title="3/20 🎬 Opening (< 2:00) & Open Positron">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 3 / 20</span>
-        <h2 class="pg-title">🎬 Opening Statement &amp; Open Empty Positron</h2>
-        <span class="pg-time">00:00 – 01:30</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 1. START &amp; MINIMIZE RECORDER</span><br/>
-          Click <strong>Start Recording</strong> → click yellow minimize button at top-left of Recorder <span class="pause-chip">🟡 PAUSE 1s</span> → tap <strong>▶ Start</strong> at top-left of this iPhone! Leave cursor still on the centered <strong>TextEdit Goal Document</strong>.
-        </div>
-
-        <div class="act-blk b-speak">
-          <span class="lbl">🟣 2. SPEAK NATURALLY (~70 SECONDS — STRICTLY &lt; 2:00!)</span><br/>
-          "Hi everyone. With the Goal Document visible in the TextEdit window in the center of my screen, today I'm auditing and hardening a Python/FastAPI and Nginx billing gateway called <strong>invoice-gateway-service</strong>. The baseline repo passes its happy-path functional tests, yet 2,340 raw production log entries show duplicate and malformed invoices reaching downstream processing, unthrottled client bursts, and intermittent HTTP 500 storage errors.<br/><br/>
-          Two hard constraints guide every choice I make: captured legacy ERP partner webhooks cannot change their headers during an emergency patch, so valid legacy traffic must stay at <strong>0% false rejections</strong>; and this single-node server has no Redis, so in-memory tracking must stay capped at <strong>1,000 entries</strong> with p99 verification latency under <strong>5 milliseconds</strong>.<br/><br/>
-          My plan in Positron is: confirm the functional baseline and explore the 2,340 raw log entries in Console and Data Viewer; benchmark three competing defense pairs directly against the logs; apply surgical patches to Nginx and five Python modules; write six security regression tests; verify all 10 tests, replay the logs, and audit the diff in Source Control; and save <code class="i">remediation_report.md</code>."
-        </div>
-
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 3. SWITCH TO POSITRON &amp; OPEN FOLDER (1s PAUSE EACH!)</span><br/>
-          1. 🟣 Say: <em>"<strong>Step 1:</strong> Minimizing TextEdit by clicking the yellow minimize button at its top-left corner."</em> → Click <span class="pause-chip">🟡 1s</span><br/>
-          2. 🟣 Say: <em>"Moving to the Dock on the right side of my screen and clicking the Positron icon."</em> → Click <span class="pause-chip">🟡 1s</span><br/>
-          3. 🟣 Say: <em>"Clicking File in the top-left menu bar and choosing Open Folder."</em> → Click <strong>File → Open Folder…</strong> <span class="pause-chip">🟡 1s</span><br/>
-          4. 🟣 Say: <em>"Opening Projects, selecting invoice-gateway-service, and clicking Open at bottom-right."</em> → Click Open <span class="pause-chip">🟡 1s</span>
-        </div>
+      <div class="grid2">
+        <div class="ts-item"><strong>🧭 Positron Panel Names (Say Exact Area!)</strong>Left: <strong>Activity Bar</strong> &amp; <strong>Explorer / Source Control</strong>. Center: <strong>Editor / Data Viewer</strong>. Bottom: <strong>Console / Terminal</strong>. Right: <strong>Variables</strong>. Far Right Edge: <strong>macOS Dock</strong>.</div>
+        <div class="ts-item"><strong>🖱️ Mouse-First Save Habit</strong>Always save via <strong>File → Save</strong> in the top-left menu bar (counts as 0 shortcuts!). Pause 1 second ("one-one-thousand") after every click.</div>
+        <div class="ts-item"><strong>🐍 Python 3.9 Safety</strong>Keep <code class="i">from __future__ import annotations</code> on line 1 of <code class="i">app/*.py</code>. Indent strictly <strong>4 spaces</strong>.</div>
+        <div class="ts-item"><strong>⏱️ Safe Clock Windows</strong>Intro <strong>&lt; 2:00</strong> (don't read Goal word-for-word!). Target finish <strong>25:00–34:00</strong>. Epilogue <strong>~2:30 (max 4:00)</strong> before opening recorder.</div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 4 / 20 ==================== -->
-    <section class="page" data-title="4/20 🔎 Step 1A: Config & 4 Baseline Tests">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 4 / 20</span>
-        <h2 class="pg-title">🔎 Step 1A: Config Check &amp; 4 Baseline Functional Tests</h2>
-        <span class="pg-time">01:30 – 03:20</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 1. MOUSE-ONLY REPO CHECK (0% TYPING!)</span><br/>
-          • 🟣 Say: <em>"In the Explorer sidebar on the left side of Positron, expanding config and clicking gateway.json to confirm our runtime limits."</em> → Click <code class="i">config/gateway.json</code> <span class="pause-chip">🟡 1s</span><br/>
-          • 🟣 Read aloud: <code class="i">erp-legacy-01</code>, <code class="i">erp-legacy-02</code>, 300s tolerance, 60/min rate limit, 1,000 max cache entries, and plaintext <code class="i">webhook_secret</code> (residual P1 risk).<br/>
-          • 🟣 Say: <em>"In the left Explorer sidebar, expanding tests and clicking test_functional.py to see what the existing four happy-path tests cover."</em> → Click <code class="i">tests/test_functional.py</code> <span class="pause-chip">🟡 1s</span>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Run Baseline Functional Tests (1 Line!)</span><span class="chunk-sec">~8 sec typing</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK BOTTOM TERMINAL TAB</span> 🟣 Say: <em>"Clicking the Terminal tab in Positron's bottom panel to verify a clean Git baseline and run the four functional tests."</em> → Click <strong>TERMINAL</strong> <span class="pause-chip">🟡 1s</span></div>
-          <pre class="cmd">git status -s &amp;&amp; python3 -m unittest -v tests/test_functional.py</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY</span> Clean Git + <strong>Ran 4 tests ... OK</strong>. 🟣 Say: <em>"All four happy-path tests passed, confirming why staging missed the security bugs."</em></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 5 / 20 ==================== -->
-    <section class="page" data-title="5/20 📊 Step 1B: Access Log (5 Lines) + Viewer">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 5 / 20</span>
-        <h2 class="pg-title">📊 Step 1B: Access Log (5 Short Lines!) + Data Viewer</h2>
-        <span class="pg-time">03:20 – 05:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 1 — Parse gateway_access.log</span><span class="chunk-sec">5 lines · ~18s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK BOTTOM CONSOLE TAB</span> 🟣 Say: <em>"Clicking the Console tab to the left of Terminal in Positron's bottom panel to parse logs/gateway_access.log into access_df."</em> → Click <strong>CONSOLE</strong> <span class="pause-chip">🟡 1s</span></div>
-          <pre class="cmd">import pandas as pd
-from pathlib import Path
-raw_acc = pd.Series(Path("logs/gateway_access.log").read_text().splitlines())
-access_df = raw_acc.str.extract(r'^(?P&lt;ip&gt;\S+) .*? (?P&lt;st&gt;\d+) .*? xff="(?P&lt;xff&gt;.*?)" rt=(?P&lt;rt&gt;[\d.]+)')
-print("Access:", len(access_df), "| Spoofed:", (access_df["ip"] != access_df["xff"]).sum())</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY</span> Expect: <code class="i">Access: 1260 | Spoofed: 360</code>.</div>
-        </div>
-
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 MOUSE BREAK: OPEN access_df IN DATA VIEWER (0% TYPING!)</span><br/>
-          1. 🟣 Say: <em>"Moving to the Variables pane on the right side of Positron, clicking the table icon next to access_df to open it in the center Data Viewer."</em> → Click icon <span class="pause-chip">🟡 1s</span><br/>
-          2. 🟣 Say: <em>"Clicking the rt column header in the center Data Viewer to sort descending so the slower burst rows jump to the top."</em> → Click <code class="i">rt</code> header until <code class="i">0.019</code> rows are on top <span class="pause-chip">🟡 1s</span><br/>
-          3. 🟣 Point out <code class="i">198.51.100.77</code>, <code class="i">203.0.113.42</code>, and <code class="i">198.51.100.99</code> spoofing rotating <code class="i">10.x</code> XFF headers!
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 6 / 20 ==================== -->
-    <section class="page" data-title="6/20 📊 Step 1C: Audit Log (6 Lines) + Viewer">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 6 / 20</span>
-        <h2 class="pg-title">📊 Step 1C: Audit Log (6 Short Lines!) + Data Viewer</h2>
-        <span class="pg-time">05:00 – 07:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 2 — Parse webhook_audit.jsonl</span><span class="chunk-sec">6 lines · ~22s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK BOTTOM CONSOLE PANE</span> 🟣 Say: <em>"Clicking back into Positron's bottom Console pane to load all 1,080 webhook audit records into audit_df."</em> → Click <strong>CONSOLE</strong> <span class="pause-chip">🟡 1s</span></div>
-          <pre class="cmd">import json, pandas as pd
-audit_df = pd.read_json("logs/webhook_audit.jsonl", lines=True)
-bodies = audit_df["body"].apply(json.loads)
-audit_df["eid"] = bodies.apply(lambda b: b.get("event_id"))
-audit_df["sig_len"] = audit_df["headers"].apply(lambda h: len(h.get("X-Webhook-Signature", "")))
-audit_df["partner"] = audit_df["headers"].apply(lambda h: h.get("X-Partner-ID", ""))
-print("Audit:", len(audit_df), "| Short:", (audit_df["sig_len"] &lt; 64).sum(), "| Dups:", audit_df["eid"].duplicated().sum(), "| Legacy:", (audit_df["partner"] != "").sum(), "| 500s:", (audit_df["observed_status"] == 500).sum())</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY</span> Expect: <code class="i">Audit: 1080 | Short: 45 | Dups: 55 | Legacy: 210 | 500s: 20</code>.<br/>
-          <em>(👀 If Problems shows a static linter warning, say aloud: "I notice a static linter hint on the console buffer, while the live Console output ran cleanly.")</em></div>
-        </div>
-
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 MOUSE BREAK: SORT audit_df IN DATA VIEWER (0% TYPING!)</span><br/>
-          1. 🟣 Say: <em>"In the right Variables pane, clicking the table icon next to audit_df to open it in the center Data Viewer."</em> → Click icon <span class="pause-chip">🟡 1s</span><br/>
-          2. 🟣 Say: <em>"Clicking sig_len ascending—here are the 45 forged 2-to-4-character prefix signatures."</em> → Click <code class="i">sig_len</code> <span class="pause-chip">🟡 1s</span><br/>
-          3. 🟣 Say: <em>"Clicking observed_status descending—here are the 20 HTTP 500 storage errors from path traversal IDs like ../../etc/passwd and ....//....//tmp/invoice_escape."</em> → Click <code class="i">observed_status</code> <span class="pause-chip">🟡 1s</span><br/>
-          4. 🟣 Say: <em>"Clicking partner descending—here are the 210 legitimate legacy ERP events from erp-legacy-01 and erp-legacy-02 with no timestamp header."</em> → Click <code class="i">partner</code> <span class="pause-chip">🟡 1s</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 7 / 20 ==================== -->
-    <section class="page" data-title="7/20 🕵️ Step 1D: Mouse Trace All 6 Files">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 7 / 20</span>
-        <h2 class="pg-title">🕵️ Step 1D: Mouse-Only Root-Cause Trace (0% Typing!)</h2>
-        <span class="pg-time">07:00 – 09:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-speak">
-          <span class="lbl">🟣 SPEAK WHILE CLICKING EACH FILE IN LEFT EXPLORER</span><br/>
-          "Now I'll map every log anomaly we just found directly to its vulnerable code line from the left Explorer sidebar."
-        </div>
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 CLICK ALL 6 FILES IN ORDER (1s PAUSE EACH · 0% TYPING!)</span><br/>
-          <strong>1. <code class="i">nginx/nginx.conf</code></strong> <span class="pause-chip">🟡 1s</span> — <em>"Line 13 trusts 0.0.0.0/0 and line 24 passes raw $http_x_forwarded_for, allowing spoofed IPs."</em><br/><br/>
-          <strong>2. <code class="i">app/auth.py</code></strong> <span class="pause-chip">🟡 1s</span> — <em>"Line 25 uses expected.startswith (CWE-345 prefix bypass) and == (CWE-208 timing leak), with no timestamp freshness check."</em><br/><br/>
-          <strong>3. <code class="i">app/validation.py</code></strong> <span class="pause-chip">🟡 1s</span> — <em>"Line 6 compiles INVOICE_ID_PATTERN, yet line 14 only checks if not invoice_id and ignores amount type/positivity (CWE-20)."</em><br/><br/>
-          <strong>4. <code class="i">app/storage.py</code></strong> <span class="pause-chip">🟡 1s</span> — <em>"Line 12 joins untrusted invoice_id with raw os.path.join without canonical containment (CWE-22)."</em><br/><br/>
-          <strong>5. <code class="i">app/rate_limit.py</code></strong> <span class="pause-chip">🟡 1s</span> — <em>"Line 18 trusts any XFF header, line 34 leaves is_replay returning False, and caches are unbounded."</em><br/><br/>
-          <strong>6. <code class="i">app/main.py</code></strong> <span class="pause-chip">🟡 1s</span> — <em>"Line 63 only catches OSError as 500; we'll catch ValueError right above it as HTTP 400."</em>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 8 / 20 ==================== -->
-    <section class="page" data-title="8/20 ⚖️ Step 2A: Benchmark 1 (2 Tiny Cells)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 8 / 20</span>
-        <h2 class="pg-title">⚖️ Step 2A: Benchmark 1 — Validation (2 Tiny Cells!)</h2>
-        <span class="pg-time">09:00 – 10:15</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 3A — Load Config &amp; Filter 50 Malformed Events</span><span class="chunk-sec">5 lines · ~14s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 ANNOUNCE STEP 2 + CLICK CONSOLE</span> 🟣 Say: <em>"<strong>Step 2:</strong> Benchmarking three competing defense pairs in Positron's bottom Console pane. First, loading config and filtering our 50 malformed payloads."</em> → Click <strong>CONSOLE</strong> <span class="pause-chip">🟡 1s</span></div>
-          <pre class="cmd">import re
-from app.config import load_config
-cfg = load_config()
-mal = [b for b in bodies if b["event_id"].startswith("evt-mal-")]
-rx = re.compile(r"^INV-[0-9]{4,8}$")</pre>
-          <div class="act-blk b-pause"><span class="lbl">🟡 PRESS ENTER + 3s BREATH</span> (Wait for <code class="i">&gt;&gt;&gt;</code> prompt — resets typing timer!)</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 3B — Compare Naive vs. Strict</span><span class="chunk-sec">5 lines · ~18s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK WHILE TYPING</span> "Comparing single-pass <code class="i">../</code> stripping plus <code class="i">isinstance</code> against strict regex plus exact <code class="i">type()</code> on all 50 malformed payloads."</div>
-          <pre class="cmd">def is_naive_ok(b):
-    return (".." not in str(b["invoice_id"]).replace("../", "")) and isinstance(b["amount"], (int, float)) and b["amount"] &gt; 0
-def is_strict_ok(b):
-    return bool(rx.match(str(b["invoice_id"]))) and type(b["amount"]) in (int, float) and b["amount"] &gt; 0
-print("PAIR 1 Blocked (/50) -&gt; Naive:", sum(not is_naive_ok(b) for b in mal), "| Strict:", sum(not is_strict_ok(b) for b in mal))</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY WINNER</span> Expect: <code class="i">Naive: 30 | Strict: 50</code>. 🟣 Say: <em>"Naive misses nested ....// and Python's bool True passing isinstance. Strict blocks 50/50 and wins!"</em></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 9 / 20 ==================== -->
-    <section class="page" data-title="9/20 ⚖️ Step 2B: Benchmark 2 (2 Tiny Cells)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 9 / 20</span>
-        <h2 class="pg-title">⚖️ Step 2B: Benchmark 2 — Auth (2 Tiny Cells!)</h2>
-        <span class="pg-time">10:15 – 11:30</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 4A — Define One Clean Auth Helper</span><span class="chunk-sec">8 lines · ~22s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK BEFORE TYPING</span> "Still in Positron's bottom Console pane, writing a short helper to test Strict-All timestamping versus constant-time <code class="i">hmac.compare_digest</code> with a scoped legacy ERP fallback."</div>
-          <pre class="cmd">import hmac
-from app.auth import compute_signature
-sec = cfg["webhook_secret"].encode()
-leg = set(cfg["legacy_partner_ids"])
-def check_auth(h, raw, now, allow_legacy):
-    ts = h.get("X-Webhook-Timestamp")
-    sig = h.get("X-Webhook-Signature") or ""
-    if ts: return abs(now - int(ts)) &lt;= 300 and hmac.compare_digest(compute_signature(sec, raw, ts), sig)
-    return allow_legacy and (h.get("X-Partner-ID") in leg) and hmac.compare_digest(compute_signature(sec, raw, None), sig)</pre>
-          <div class="act-blk b-pause"><span class="lbl">🟡 PRESS ENTER + 3s BREATH</span> (Wait for <code class="i">&gt;&gt;&gt;</code> prompt — resets typing timer!)</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 4B — Run Pair 2 Across All 1,080 Audit Events</span><span class="chunk-sec">4 lines · ~15s</span></div>
-          <pre class="cmd">for label, allow in [("Strict-All", False), ("Scoped-Legacy", True)]:
-    frg = sum(not check_auth(r.headers, r.body.encode(), r.ts, allow) for r in audit_df.itertuples() if r.eid.startswith("evt-frg-"))
-    rej = sum(not check_auth(r.headers, r.body.encode(), r.ts, allow) for r in audit_df.itertuples() if r.partner)
-    print(f"PAIR 2 {label}: Forged={frg}/45 | LegacyFalseRej={rej}/210")</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY WINNER</span> Expect: <code class="i">Strict-All: LegacyFalseRej=210/210</code> vs <code class="i">Scoped-Legacy: Forged=45/45 | LegacyFalseRej=0/210</code>. 🟣 Announce <strong>Scoped-Legacy</strong> as winner!</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 10 / 20 ==================== -->
-    <section class="page" data-title="10/20 ⚖️ Step 2C: Benchmark 3 (2 Tiny Cells)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 10 / 20</span>
-        <h2 class="pg-title">⚖️ Step 2C: Benchmark 3 — Cache Cap (2 Tiny Cells!)</h2>
-        <span class="pg-time">11:30 – 13:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 5A — Measure Unbounded Set/Dict (ONLY 3 Lines!)</span><span class="chunk-sec">3 lines · ~10s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK BEFORE TYPING</span> "Still in the bottom Console pane, measuring how many unique keys an unbounded cache accumulates across all 1,080 events."</div>
-          <pre class="cmd">unb_peak = audit_df["remote_addr"].nunique() + audit_df["eid"].nunique()
-unb_rep = audit_df["eid"].duplicated().sum()
-print(f"PAIR 3 Unbounded: Replays={unb_rep}/55 | Peak={unb_peak} (&gt;1000 cap!)")</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY + 3s PAUSE</span> Expect: <code class="i">Replays=55/55 | Peak=1248 (&gt;1000 cap!)</code>. 🟣 Point out that 1,248 breaks our 1,000-entry single-node cap!</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Cell 5B — Measure Bounded OrderedDict TTL (250 + 750)</span><span class="chunk-sec">10 short lines · ~25s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK WHILE TYPING</span> "Now benchmarking a bounded <code class="i">OrderedDict</code> with 300-second TTL and hard caps of 250 IPs and 750 event IDs."</div>
-          <pre class="cmd">import time
-from collections import OrderedDict
-ips, seen, rep, lats, pk = OrderedDict(), OrderedDict(), 0, [], 0
-for r in audit_df.sort_values("ts").itertuples():
-    t0 = time.perf_counter()
-    ips[r.remote_addr] = r.ts
-    if len(ips) &gt; 250: ips.popitem(last=False)
-    while seen and r.ts - next(iter(seen.values())) &gt; 300: seen.popitem(last=False)
-    if r.eid in seen: rep += 1
-    else: seen[r.eid] = r.ts
-    if len(seen) &gt; 750: seen.popitem(last=False)
-    pk = max(pk, len(ips) + len(seen))
-    lats.append((time.perf_counter() - t0) * 1000)
-lats.sort()
-print(f"PAIR 3 Bounded: Replays={rep}/55 | Peak={pk}/1000 | p99={lats[int(len(lats)*0.99)]:.3f} ms")</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY WINNER</span> Expect: <code class="i">Replays=55/55 | Peak=524/1000 | p99 &lt; 0.1 ms</code>. 🟣 Announce <strong>Bounded OrderedDict</strong> as winner! All 3 benchmarks proven.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 11 / 20 ==================== -->
-    <section class="page" data-title="11/20 🛠️ Step 3 — F1: nginx/nginx.conf">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 11 / 20</span>
-        <h2 class="pg-title">🛠️ Step 3 — F1: nginx/nginx.conf (ONLY 2 Words!)</h2>
-        <span class="pg-time">13:00 – 13:50</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-click"><span class="lbl">🟠 ANNOUNCE STEP 3 + CLICK FILE</span> 🟣 Say: <em>"<strong>Step 3:</strong> I'll now apply all six winning patches across Nginx and the Python modules. In the left Explorer sidebar, clicking nginx/nginx.conf."</em> → Click <code class="i">nginx/nginx.conf</code> <span class="pause-chip">🟡 1s</span></div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Edit Lines 13 &amp; 24 (0 New Lines!)</span><span class="chunk-sec">2 words · ~12s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK WHILE EDITING</span> "On line 13 in the center Editor pane, changing <code class="i">0.0.0.0/0</code> to <code class="i">127.0.0.1/32</code>. On line 24, changing <code class="i">$http_x_forwarded_for</code> to <code class="i">$proxy_add_x_forwarded_for</code>."</div>
-          <div class="sheet">
-            <div class="row r-keep"><div class="ln">12</div><div class="act">KEEP</div><div class="cd">    # Proxy trust configuration</div></div>
-            <div class="row r-rem"><div class="ln">13</div><div class="act">DEL</div><div class="cd">    set_real_ip_from 0.0.0.0/0;</div></div>
-            <div class="row r-add"><div class="ln">13</div><div class="act">TYPE</div><div class="cd">    set_real_ip_from 127.0.0.1/32;</div></div>
-            <div class="row r-keep"><div class="ln">23</div><div class="act">KEEP</div><div class="cd">            proxy_set_header X-Real-IP $remote_addr;</div></div>
-            <div class="row r-rem"><div class="ln">24</div><div class="act">DEL</div><div class="cd">            proxy_set_header X-Forwarded-For $http_x_forwarded_for;</div></div>
-            <div class="row r-add"><div class="ln">24</div><div class="act">TYPE</div><div class="cd">            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</div></div>
+    <!-- PHASE 0: OFF-CAMERA MAC & APP PREP -->
+    <section id="prep" class="sec">
+      <div class="card" data-k="prep">
+        <div class="card-head">
+          <h2>Phase 0 — Mandatory Mac &amp; App Pre-Flight (DO NOT RECORD YET)</h2>
+          <div class="head-right">
+            <span class="tag t-prep">Before Recording</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
           </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> in top-left menu bar <span class="pause-chip">🟡 1s</span>.</div>
         </div>
-
-        <details class="fullfile">
-          <summary><span>📄 View 100% Complete Final nginx/nginx.conf (Lines 1–27)</span><span>Tap to open</span></summary>
-          <pre>worker_processes auto;
-
-events {
-    worker_connections 1024;
-}
-
-http {
-    upstream invoice_api {
-        server 127.0.0.1:8000;
-    }
-
-    # Proxy trust configuration
-    set_real_ip_from 127.0.0.1/32;
-    real_ip_header X-Forwarded-For;
-
-    server {
-        listen 8080;
-        server_name gateway.internal;
-
-        location /webhooks/invoice {
-            proxy_pass http://invoice_api;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        }
-    }
-}</pre>
-        </details>
+        <div class="card-body">
+          <ul class="chk">
+            <li><strong>1. Clock Seconds + UI Diversity:</strong> Turn ON menu bar clock seconds (<em>System Settings → Control Center → Clock Options</em>). Change 1 UI setting from default (e.g., accent color or wallpaper).</li>
+            <li><strong>2. Right Dock + Accessibility Inspector:</strong> Set Dock position to <strong>Right</strong> with <strong>Auto-hide OFF</strong>. Open <strong>Accessibility Inspector</strong>, confirm its Dock icon has a <strong>dot underneath</strong>, then press <code class="i">Cmd+W</code> to close its window (do NOT quit it).</li>
+            <li><strong>3. Privacy &amp; Clean Screen:</strong> User is <code class="i">recorder</code> (no full name). Turn <strong>Do Not Disturb ON</strong>. In Finder: <em>View → Hide Path Bar</em>; <em>Settings → Sidebar</em> uncheck Home &amp; Computer name. Quit Chrome, Slack, Mail, Terminal, and close this HTML file on Mac.</li>
+            <li><strong>4. Positron Empty &amp; AI-Off:</strong> In Positron (<code class="i">Cmd+,</code>), disable all AI / inline completions. Confirm <code class="i">pandas</code> works. Click <em>File → Close Folder</em> so Positron is <strong>empty</strong> (never full-screen green button!), then minimize Positron to the right Dock.</li>
+            <li><strong>5. Goal Doc &amp; Recorder Exact Match:</strong> Open ONLY your approved 2–3 sentence Goal in <strong>TextEdit</strong> (no plan notes!). In your screen recorder (<code class="i">v2.5.2</code>), paste that <strong>exact same Goal</strong> into Task Description and set Used Apps to <code class="i">Positron, TextEdit</code>.</li>
+            <li><strong>6. Clean Baseline Reset (Run in Terminal, then Quit Terminal):</strong></li>
+          </ul>
+          <pre class="cmd">cd ~/Projects/invoice-gateway-service &amp;&amp; git reset --hard 6d98347 &amp;&amp; git clean -fd &amp;&amp; git status -s &amp;&amp; ls -lh logs/</pre>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 12 / 20 ==================== -->
-    <section class="page" data-title="12/20 🛠️ Step 3 — F2: app/auth.py (3 Tiny Chunks)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 12 / 20</span>
-        <h2 class="pg-title">🛠️ Step 3 — F2: app/auth.py (3 Tiny Chunks!)</h2>
-        <span class="pg-time">13:50 – 15:40</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-click"><span class="lbl">🟠 CLICK FILE</span> Click <code class="i">app/auth.py</code> in left Explorer <span class="pause-chip">🟡 1s</span>.</div>
+    <!-- PHASE 1: OPENING -->
+    <section id="open" class="sec">
+      <div class="card" data-k="open">
+        <div class="card-head">
+          <h2>Phase 1 — 85-Second Opening (In Your Own Words, &lt; 2:00!)</h2>
+          <div class="head-right">
+            <span class="tag t-run">00:00 – 01:35</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="micro-bar">
+            <strong>Click Flow:</strong> Click <strong>Start Recording</strong> → click yellow minimize button on recorder → pause 1s → tap <strong>▶ Start</strong> on this phone HUD → keep the <strong>TextEdit Goal Document visible for the ENTIRE intro</strong> (explain in your own words—don't read word-for-word!) → minimize TextEdit → click Positron in the <strong>right Dock</strong>.
+          </div>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Chunk 1 of 3 — Add import time &amp; Read Headers</span><span class="chunk-sec">5 lines · ~15s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK</span> "Adding <code class="i">import time</code> on line 5, then deleting old lines 23–28 and reading signature, timestamp, partner ID, and current time."</div>
+          <div class="say-box">
+            <span class="k">🎙️ Speak Naturally (~75–85 Seconds — Move to Positron Before 01:40!)</span>
+            "Hi everyone. Looking at the Goal Document in the TextEdit window in the center of my screen, today I'm going to investigate and harden a Python/FastAPI and Nginx billing gateway called <strong>invoice-gateway-service</strong>. The starting repo has passing happy-path functional tests, along with two raw incident logs showing duplicate and malformed invoices getting downstream, unthrottled client bursts, and intermittent peak-load storage errors.<br/><br/>
+            Two hard production limits will shape every choice I make: captured legacy ERP partner webhooks cannot change their headers during an emergency patch, so I must keep valid legacy partner false rejections at <strong>0%</strong>; and this single-node host has no Redis, so in-memory tracking must stay capped at <strong>1,000 entries</strong> with p99 verification latency under <strong>5 milliseconds</strong>.<br/><br/>
+            My three-phase plan in Positron is: first, confirm the passing functional baseline and explore the 2,340 raw log entries in Positron's Console and Data Viewer to isolate the anomalies; second, build and benchmark three competing security fix pairs directly against the logged traffic; and third, patch <code class="i">nginx.conf</code> and the Python modules with the winners, add security regression tests, verify before-and-after replay metrics, and deliver <code class="i">remediation_report.md</code>."
+          </div>
+
+          <div class="say-box">
+            <span class="k">🎙️ Transition Into Empty Positron Window (WHERE + WHAT + WHY + 1s Pause!)</span>
+            "Step 1: I'm going to minimize the Goal Document and open the baseline repository in Positron so we can inspect the code and logs. I'm moving my cursor to the yellow minimize button at the top-left of the TextEdit window and clicking it." <em>(Click → pause 1s)</em><br/><br/>
+            "Now I'm clicking the <strong>Positron</strong> icon in the Dock on the <strong>right side</strong> of my screen to bring up the empty Positron Welcome window." <em>(Click → pause 1s)</em><br/><br/>
+            "Next, I'm going to click <strong>File</strong> in the top-left menu bar of my screen and choose <strong>Open Folder</strong>, navigate to the <code class="i">Projects</code> folder in the dialog, select <code class="i">invoice-gateway-service</code>, and click the <strong>Open</strong> button at the bottom-right of the dialog." <em>(Click → pause 1s)</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2: BASELINE TESTS + LOGS + DATA VIEWER -->
+    <section id="p1" class="sec">
+      <div class="card" data-k="p1">
+        <div class="card-head">
+          <h2>Phase 2 — Baseline Tests + Inspect 2,340 Log Rows in Console &amp; Data Viewer</h2>
+          <div class="head-right">
+            <span class="tag t-run">01:35 – 07:30</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Step 2.1 — Baseline Functional Tests (Bottom Terminal Tab)</span>
+            "In the bottom panel of Positron, I'm going to click the <strong>Terminal</strong> tab next to Console so I can verify a clean Git baseline and run the existing functional suite before changing anything. I expect all four happy-path tests to pass." <em>(Click Terminal → pause 1s)</em>
+          </div>
+          <pre class="cmd">git status -s &amp;&amp; python3 -m unittest -v tests/test_functional.py</pre>
+          <div class="say-box" style="margin-top:8px;">
+            <span class="k">🎙️ Speak Check Result (Expected vs. Found)</span>
+            "Looking at the bottom Terminal output, Git is clean and all four functional tests passed—confirming why the staging suite didn't catch the production security issues."
+          </div>
+
+          <div class="say-box">
+            <span class="k">🎙️ Step 2.2 — Load Both Raw Logs in Bottom Console Tab</span>
+            "Now I'm going to click the <strong>Console</strong> tab in the bottom panel of Positron to parse <code class="i">logs/gateway_access.log</code> and <code class="i">logs/webhook_audit.jsonl</code> into pandas DataFrames so we can inspect them visually in the Data Viewer." <em>(Click Console → pause 1s)</em>
+          </div>
+          <pre class="cmd">import json, re, pandas as pd
+from pathlib import Path
+
+pat = re.compile(r'^(\S+) .*? \[(.*?)\] ".*?" (\d+) .*? xff="(.*?)" rt=([\d.]+)')
+access_df = pd.DataFrame([
+    {"ip": m.group(1), "ts": m.group(2), "st": int(m.group(3)), "xff": m.group(4), "rt": float(m.group(5))}
+    for l in Path("logs/gateway_access.log").read_text().splitlines() if (m := pat.match(l))
+])
+print("Access:", len(access_df), "| Spoofed XFF:", (access_df["ip"] != access_df["xff"]).sum())
+print(access_df[access_df["ip"] != access_df["xff"]]["ip"].value_counts())</pre>
+
+          <div class="say-box" style="margin-top:8px;">
+            <span class="k">🎙️ Speak Finding + Load Audit JSONL</span>
+            "In the bottom Console pane, we have 1,260 access entries and 360 mismatched <code class="i">X-Forwarded-For</code> headers coming from just three IPs—120 rapid calls each—explaining the unthrottled bursts. Next, still in the bottom Console pane, I'll load the 1,080 webhook audit records into <code class="i">audit_df</code>."
+          </div>
+          <pre class="cmd">rows = []
+for l in Path("logs/webhook_audit.jsonl").read_text().splitlines():
+    r = json.loads(l); b = json.loads(r["body"]); h = r["headers"]
+    rows.append({"ts": r["ts"], "ip": r["remote_addr"], "eid": b.get("event_id"), "inv": b.get("invoice_id"), "amt": b.get("amount"), "type": type(b.get("amount")).__name__, "partner": h.get("X-Partner-ID",""), "has_ts": "X-Webhook-Timestamp" in h, "sig_len": len(h.get("X-Webhook-Signature","")), "st": r["observed_status"]})
+audit_df = pd.DataFrame(rows)
+print("Audit:", len(audit_df), "| Short sigs:", (audit_df["sig_len"] &lt; 64).sum(), "| Dups:", audit_df["eid"].duplicated().sum(), "| Legacy:", (audit_df["partner"] != "").sum(), "| 500s:", (audit_df["st"] == 500).sum())</pre>
+
+          <div class="say-box" style="margin-top:8px;">
+            <span class="k">🎙️ Step 2.3 — Mouse-Driven Exploration in Right Variables Pane + Center Data Viewer!</span>
+            "Moving to the <strong>Variables</strong> pane on the right side of Positron, I'm going to click the small table icon next to <code class="i">access_df</code> to open it in the center <strong>Data Viewer</strong> tab." <em>(Click → pause 1s; click <code class="i">rt</code> column header to sort descending so spoofed burst rows jump to the top!)</em><br/><br/>
+            "Clicking the <code class="i">rt</code> column header in the center Data Viewer to sort by response time, I can clearly see abusive IPs like <code class="i">198.51.100.77</code> sending rotating <code class="i">10.x</code> XFF headers.<br/><br/>
+            Back in the right <strong>Variables</strong> pane, I'm clicking the table icon next to <code class="i">audit_df</code> to inspect the 1,080 webhook events in the center <strong>Data Viewer</strong>." <em>(Click → pause 1s; click <code class="i">sig_len</code> column header to sort ascending and point out 2-char and 4-char signatures, then sort <code class="i">st</code> descending to show HTTP 500 path-traversal rows!)</em><br/><br/>
+            "Sorting <code class="i">sig_len</code> and <code class="i">st</code> in the center Data Viewer confirms all four root patterns: 45 forged 2–4 char prefix signatures, 55 duplicate event replays, 50 malformed payloads (<code class="i">../../etc/passwd</code>, nested <code class="i">....//....//tmp/invoice_escape</code>, negative, zero, and boolean <code class="i">True</code>), PLUS 210 legitimate legacy ERP events with no <code class="i">X-Webhook-Timestamp</code>."
+          </div>
+
+          <div class="say-box">
+            <span class="k">🎙️ Step 2.4 — Quick Mouse Code Trace Across Repo Files (~45 Seconds)</span>
+            "Now I'll briefly trace those symptoms in the codebase from the left <strong>Explorer</strong> sidebar: clicking <code class="i">nginx/nginx.conf</code> shows <code class="i">set_real_ip_from 0.0.0.0/0</code> on line 13 and raw <code class="i">$http_x_forwarded_for</code> on line 24; clicking <code class="i">app/auth.py</code> shows vulnerable <code class="i">expected.startswith</code> and <code class="i">==</code> on line 25; clicking <code class="i">app/validation.py</code> shows <code class="i">INVOICE_ID_PATTERN</code> is unused on line 14; clicking <code class="i">app/storage.py</code> shows raw <code class="i">os.path.join</code> on line 12; and clicking <code class="i">app/rate_limit.py</code> shows <code class="i">is_replay</code> always returns <code class="i">False</code> on line 34."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3: 3 COMPETING BENCHMARKS -->
+    <section id="p2" class="sec">
+      <div class="card" data-k="p2">
+        <div class="card-head">
+          <h2>Phase 3 — Benchmark 3 Competing Option Pairs Live in Positron Console</h2>
+          <div class="head-right">
+            <span class="tag t-py">07:30 – 13:00</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Transition + Benchmark 1 (Naive Denylist/isinstance vs. Strict Allowlist/type)</span>
+            "Step 2: I'll now build and benchmark three competing security defense pairs in Positron's bottom <strong>Console</strong> pane against the logged traffic, because our choices must prove 0% legacy false rejections, max 1,000 tracked entries, and under 5 ms p99 latency.<br/><br/>
+            Clicking inside the bottom <strong>Console</strong> pane for Benchmark 1: testing naive <code class="i">../</code> stripping plus <code class="i">isinstance</code> against strict allowlist regex plus exact <code class="i">type()</code> on the 50 malformed payloads." <em>(Click Console → pause 1s)</em>
+          </div>
+          <pre class="cmd">import time, hmac
+from collections import OrderedDict
+from app.auth import compute_signature
+from app.config import load_config
+
+cfg = load_config(); sec = cfg["webhook_secret"].encode(); leg_ids = set(cfg["legacy_partner_ids"])
+evs = [json.loads(l) for l in Path("logs/webhook_audit.jsonl").read_text().splitlines()]
+mal = [json.loads(e["body"]) for e in evs if json.loads(e["body"])["event_id"].startswith("evt-mal-")]
+id_re = re.compile(r"^INV-[0-9]{4,8}$")
+
+naive = lambda b: (".." not in str(b.get("invoice_id","")).replace("../","")) and isinstance(b.get("amount"), (int, float)) and b.get("amount") &gt; 0
+strict = lambda b: bool(id_re.match(str(b.get("invoice_id","")))) and type(b.get("amount")) in (int, float) and b.get("amount") &gt; 0
+print("PAIR 1 Blocked (/50) -&gt; Naive:", sum(not naive(b) for b in mal), "| Strict:", sum(not strict(b) for b in mal))</pre>
+          <div class="say-box" style="margin-top:8px;">
+            <span class="k">🎙️ Speak Result of Pair 1</span>
+            "In the Console output, the naive fix blocks only <strong>30 of 50</strong> because <code class="i">....//</code> collapses back to traversal and Python's <code class="i">bool</code> subclasses <code class="i">int</code> so <code class="i">True</code> passes <code class="i">isinstance</code>. Strict regex plus exact <code class="i">type()</code> blocks all <strong>50 of 50</strong>."
+          </div>
+
+          <div class="say-box">
+            <span class="k">🎙️ Benchmark 2 (Strict-All Timestamp vs. Constant-Time + Scoped Legacy)</span>
+            "Still in the bottom <strong>Console</strong> pane, running Benchmark 2 to compare strict timestamp enforcement for every caller against constant-time <code class="i">hmac.compare_digest</code> with a scoped fallback for our two allowlisted legacy ERP partner IDs."
+          </div>
+          <pre class="cmd">def a_strict(h, b, now):
+    ts = h.get("X-Webhook-Timestamp")
+    return bool(ts) and abs(now - int(ts)) &lt;= 300 and hmac.compare_digest(compute_signature(sec, b, ts), h.get("X-Webhook-Signature") or "")
+
+def a_scoped(h, b, now):
+    ts, pid, sig = h.get("X-Webhook-Timestamp"), h.get("X-Partner-ID"), h.get("X-Webhook-Signature") or ""
+    if ts: return abs(now - int(ts)) &lt;= 300 and hmac.compare_digest(compute_signature(sec, b, ts), sig)
+    return (pid in leg_ids) and hmac.compare_digest(compute_signature(sec, b, None), sig)
+
+for nm, fn in [("Strict-All", a_strict), ("Scoped-Legacy", a_scoped)]:
+    frg = sum(not fn(e["headers"], e["body"].encode(), e["ts"]) for e in evs if json.loads(e["body"])["event_id"].startswith("evt-frg-"))
+    lrej = sum(not fn(e["headers"], e["body"].encode(), e["ts"]) for e in evs if e["headers"].get("X-Partner-ID"))
+    print(f"PAIR 2 {nm}: Forged={frg}/45 | Legacy false rejections={lrej}/210")</pre>
+          <div class="say-box" style="margin-top:8px;">
+            <span class="k">🎙️ Speak Result of Pair 2</span>
+            "Strict-All blocks 45/45 forged signatures but falsely rejects all <strong>210 of 210</strong> legitimate legacy ERP events, failing our 0% constraint. Scoped-Legacy blocks <strong>45/45</strong> forged attacks with <strong>0/210</strong> legacy false rejections, so Scoped-Legacy wins."
+          </div>
+
+          <div class="say-box">
+            <span class="k">🎙️ Benchmark 3 (Unbounded Set/Dict vs. Bounded OrderedDict TTL Cache)</span>
+            "Still in the bottom <strong>Console</strong> pane, running Benchmark 3 across all 1,080 chronological audit events to compare an unbounded tracking set against a bounded TTL <code class="i">OrderedDict</code> capped at 250 IPs and 750 event IDs."
+          </div>
+          <pre class="cmd">chrono = sorted(evs, key=lambda r: r["ts"])
+def bench(bnd):
+    ips, seen, rep, lats, pk = (OrderedDict() if bnd else {}), (OrderedDict() if bnd else set()), 0, [], 0
+    for e in chrono:
+        t0, now, ip, eid = time.perf_counter(), e["ts"], e["remote_addr"], json.loads(e["body"])["event_id"]
+        h = [t for t in ips.get(ip, []) if now - t &lt; 60]; h.append(now); ips[ip] = h
+        if bnd:
+            ips.move_to_end(ip)
+            while len(ips) &gt; 250: ips.popitem(last=False)
+            while seen and now - next(iter(seen.values())) &gt; 300: seen.popitem(last=False)
+            if eid in seen: rep += 1
+            else:
+                seen[eid] = now
+                while len(seen) &gt; 750: seen.popitem(last=False)
+        else:
+            if eid in seen: rep += 1
+            else: seen.add(eid)
+        pk = max(pk, len(ips) + len(seen)); lats.append((time.perf_counter() - t0) * 1000)
+    lats.sort(); print(f"PAIR 3 {'Bounded' if bnd else 'Unbounded'}: Replays={rep}/55 | Peak={pk} | p99={lats[int(len(lats)*0.99)]:.3f} ms")
+
+bench(False); bench(True)</pre>
+          <div class="say-box" style="margin-top:8px;">
+            <span class="k">🎙️ Speak Result of Pair 3 + Transition</span>
+            "The unbounded set climbs past 1,200 tracked keys, breaking our 1,000-entry single-node cap. The bounded <code class="i">OrderedDict</code> blocks all <strong>55/55</strong> replays, stays well under <strong>1,000</strong> peak keys, and holds p99 far below <strong>5 ms</strong>. Step 3: I'll now apply the winning fixes across <code class="i">nginx.conf</code> and the Python gateway modules."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILE 1: nginx/nginx.conf -->
+    <section id="f1" class="sec">
+      <div class="card" data-k="f1">
+        <div class="card-head">
+          <h2>File 1: nginx/nginx.conf (2-Line Proxy Trust Fix)</h2>
+          <div class="head-right">
+            <span class="tag t-infra">~1.5 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, I'm going to click <code class="i">nginx/nginx.conf</code> to open it in the center Editor pane and lock down proxy header trust." <em>(Click → pause 1s)</em>
+          </div>
+
           <div class="sheet">
-            <div class="row r-keep"><div class="ln">4</div><div class="act">KEEP</div><div class="cd">import hmac</div></div>
+            <div class="sheet-top"><span>nginx/nginx.conf — Exact lines 13 &amp; 24</span><span>Keep semicolons ;</span></div>
+            <div class="r-say">🎙️ <strong>Say on line 13:</strong> "In the center Editor pane on line 13 of nginx.conf, selecting 0.0.0.0/0 and typing 127.0.0.1/32 so Nginx only trusts local proxy hops."</div>
+            <div class="row r-keep"><div class="ln">12</div><div class="act">KEEP</div><div class="cd">    # Proxy trust configuration</div></div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">    set_real_ip_from 0.0.0.0/0;</div></div>
+            <div class="row r-add"><div class="ln">13</div><div class="act">TYPE</div><div class="cd">    set_real_ip_from 127.0.0.1/32; <span class="tip">;</span></div></div>
+            <div class="row r-keep"><div class="ln">14</div><div class="act">KEEP</div><div class="cd">    real_ip_header X-Forwarded-For;</div></div>
+            <div class="r-say">🎙️ <strong>Say on line 24:</strong> "Moving down in the center Editor pane to line 24, replacing $http_x_forwarded_for with $proxy_add_x_forwarded_for so Nginx appends the true remote address."</div>
+            <div class="row r-keep"><div class="ln">23</div><div class="act">KEEP</div><div class="cd">            proxy_set_header X-Real-IP $remote_addr;</div></div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">            proxy_set_header X-Forwarded-For $http_x_forwarded_for;</div></div>
+            <div class="row r-add"><div class="ln">24</div><div class="act">TYPE</div><div class="cd">            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; <span class="tip">;</span></div></div>
+          </div>
+          <div class="guard"><strong>Mouse Save (0 Shortcuts):</strong> Say <em>"Clicking File in the top-left menu bar and choosing Save to save nginx.conf."</em> Click → pause 1s.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILE 2: app/auth.py -->
+    <section id="f2" class="sec">
+      <div class="card" data-k="f2">
+        <div class="card-head">
+          <h2>File 2: app/auth.py (Constant-Time + Timestamp + Scoped Legacy)</h2>
+          <div class="head-right">
+            <span class="tag t-py">~2.5 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, I'm going to click <code class="i">app/auth.py</code> to open it in the center Editor pane and apply our winning constant-time signature and scoped legacy fallback." <em>(Click → pause 1s)</em>
+          </div>
+
+          <div class="sheet">
+            <div class="sheet-top"><span>app/auth.py — Keep compute_signature untouched</span><span>4-space indent</span></div>
+            <div class="row r-keep"><div class="ln">1</div><div class="act">KEEP</div><div class="cd">from __future__ import annotations
+
+import hashlib
+import hmac</div></div>
+            <div class="r-say">🎙️ <strong>Say on line 5:</strong> "In the center Editor pane at line 5 of app/auth.py, adding import time to check the 300-second freshness window."</div>
             <div class="row r-add"><div class="ln">5</div><div class="act">TYPE</div><div class="cd">import time</div></div>
-            <div class="row r-rem"><div class="ln">23</div><div class="act">DEL</div><div class="cd">    received_sig = headers.get("X-Webhook-Signature", "")
+            <div class="row r-keep"><div class="ln">21</div><div class="act">KEEP</div><div class="cd">    """Authenticate incoming webhook request."""</div></div>
+            <div class="r-say">🎙️ <strong>Say while replacing lines 22–27:</strong> "Selecting lines 22 through 27 inside verify_webhook_signature in the center Editor pane and deleting the vulnerable startswith and double-equals check. Extracting signature safely, timestamp, partner ID, and current time."</div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">    received_sig = headers.get("X-Webhook-Signature", "")
     timestamp = headers.get("X-Webhook-Timestamp")
     expected = compute_signature(secret, raw_body, timestamp)
     if received_sig and (received_sig == expected or expected.startswith(received_sig)):
         return True, "ok"
     return False, "invalid_signature"</div></div>
-            <div class="row r-add"><div class="ln">23</div><div class="act">TYPE</div><div class="cd">    received_sig = str(headers.get("X-Webhook-Signature") or "")
-    timestamp = headers.get("X-Webhook-Timestamp")
-    partner_id = headers.get("X-Partner-ID")
+            <div class="row r-add"><div class="ln">22</div><div class="act">TYPE</div><div class="cd">    sig = str(headers.get("X-Webhook-Signature") or "")
+    ts, pid = headers.get("X-Webhook-Timestamp"), headers.get("X-Partner-ID")
     now = now_ts if now_ts is not None else time.time()</div></div>
-          </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK (RESETS 45s!)</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Chunk 2 of 3 — Modern Timestamp + Constant-Time Check</span><span class="chunk-sec">8 short lines · ~20s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK</span> "Validating timestamp freshness within <code class="i">tolerance_sec</code> and comparing full digests with <code class="i">hmac.compare_digest</code>."</div>
-          <div class="sheet">
-            <div class="row r-add"><div class="ln">28</div><div class="act">TYPE</div><div class="cd">    if timestamp is not None:
+            <div class="r-say">🎙️ <strong>Say while typing the modern timestamp branch:</strong> "When a timestamp is present, validating integer format and the 300-second tolerance window, then verifying the digest in constant time with hmac.compare_digest to eliminate CWE-345 and CWE-208."</div>
+            <div class="row r-add"><div class="ln">25</div><div class="act">TYPE</div><div class="cd">    if ts is not None:
         try:
-            ts_val = int(timestamp)
+            ts_val = int(ts)
         except (TypeError, ValueError):
             return False, "invalid_timestamp"
         if abs(now - ts_val) &gt; tolerance_sec:
             return False, "stale_timestamp"
-        expected = compute_signature(secret, raw_body, str(ts_val))
-        if hmac.compare_digest(expected, received_sig):
-            return True, "ok"
-        return False, "invalid_signature"</div></div>
-          </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK (RESETS 45s!)</span> Click <strong>File → Save</strong> &amp; check for zero red squiggles <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Chunk 3 of 3 — Scoped Legacy ERP Fallback</span><span class="chunk-sec">6 short lines · ~14s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK</span> "Allowing missing timestamps only for allowlisted <code class="i">legacy_partners</code> with constant-time compare, and failing closed otherwise."</div>
-          <div class="sheet">
-            <div class="row r-add"><div class="ln">40</div><div class="act">TYPE</div><div class="cd">    if legacy_partners and partner_id in legacy_partners:
-        expected = compute_signature(secret, raw_body, None)
-        if hmac.compare_digest(expected, received_sig):
-            return True, "ok_legacy"
-        return False, "invalid_signature"
+        ok = hmac.compare_digest(compute_signature(secret, raw_body, str(ts_val)), sig)
+        return (True, "ok") if ok else (False, "invalid_signature")</div></div>
+            <div class="r-say">🎙️ <strong>Say while typing the scoped legacy branch:</strong> "If no timestamp is sent, allowing only allowlisted legacy_partners with constant-time verification so valid legacy ERP events have 0% false rejections while unknown callers fail closed."</div>
+            <div class="row r-dup"><div class="ln">34</div><div class="act">COPY</div><div class="cd">    if legacy_partners and pid in legacy_partners:
+        ok = hmac.compare_digest(compute_signature(secret, raw_body, None), sig)
+        return (True, "ok_legacy") if ok else (False, "invalid_signature")
     return False, "missing_timestamp"</div></div>
           </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
+          <div class="guard"><strong>Mouse Save:</strong> Say <em>"Clicking File in the top-left menu bar and choosing Save to save app/auth.py."</em> Pause 1s.</div>
         </div>
-
-        <details class="fullfile">
-          <summary><span>📄 View 100% Complete Final app/auth.py (Lines 1–46)</span><span>Tap to open</span></summary>
-          <pre>from __future__ import annotations
-
-import hashlib
-import hmac
-import time
-
-
-def compute_signature(secret: bytes, raw_body: bytes, timestamp: str | None = None) -&gt; str:
-    """Compute HMAC-SHA256 hex digest for modern (timestamped) or legacy webhooks."""
-    message = f"{timestamp}.".encode("utf-8") + raw_body if timestamp else raw_body
-    return hmac.new(secret, message, hashlib.sha256).hexdigest()
-
-
-def verify_webhook_signature(
-    headers: dict,
-    raw_body: bytes,
-    secret: bytes,
-    now_ts: float | None = None,
-    legacy_partners: set[str] | None = None,
-    tolerance_sec: int = 300,
-) -&gt; tuple[bool, str]:
-    """Authenticate incoming webhook request."""
-    received_sig = str(headers.get("X-Webhook-Signature") or "")
-    timestamp = headers.get("X-Webhook-Timestamp")
-    partner_id = headers.get("X-Partner-ID")
-    now = now_ts if now_ts is not None else time.time()
-
-    if timestamp is not None:
-        try:
-            ts_val = int(timestamp)
-        except (TypeError, ValueError):
-            return False, "invalid_timestamp"
-        if abs(now - ts_val) &gt; tolerance_sec:
-            return False, "stale_timestamp"
-        expected = compute_signature(secret, raw_body, str(ts_val))
-        if hmac.compare_digest(expected, received_sig):
-            return True, "ok"
-        return False, "invalid_signature"
-
-    if legacy_partners and partner_id in legacy_partners:
-        expected = compute_signature(secret, raw_body, None)
-        if hmac.compare_digest(expected, received_sig):
-            return True, "ok_legacy"
-        return False, "invalid_signature"
-
-    return False, "missing_timestamp"</pre>
-        </details>
       </div>
     </section>
 
-    <!-- ==================== PAGE 13 / 20 ==================== -->
-    <section class="page" data-title="13/20 🛠️ Step 3 — F3 Valid & F4 Store">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 13 / 20</span>
-        <h2 class="pg-title">🛠️ Step 3 — F3 (validation.py) &amp; F4 (storage.py)</h2>
-        <span class="pg-time">15:40 – 17:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">F3: app/validation.py (ONLY 4 Lines!)</span><span class="chunk-sec">4 lines · ~12s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK FILE</span> Click <code class="i">app/validation.py</code> in left Explorer <span class="pause-chip">🟡 1s</span>. 🟣 Say: <em>"Enforcing INVOICE_ID_PATTERN and exact type(amount) check on lines 14–15."</em></div>
+    <!-- FILE 3: app/validation.py -->
+    <section id="f3" class="sec">
+      <div class="card" data-k="f3">
+        <div class="card-head">
+          <h2>File 3: app/validation.py (4-Line Allowlist + Exact Type Fix)</h2>
+          <div class="head-right">
+            <span class="tag t-py">~1 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, I'm going to click <code class="i">app/validation.py</code> to enforce the compiled <code class="i">INVOICE_ID_PATTERN</code> allowlist and exact positive numeric check from Benchmark 1." <em>(Click → pause 1s)</em>
+          </div>
           <div class="sheet">
-            <div class="row r-keep"><div class="ln">13</div><div class="act">KEEP</div><div class="cd">    amount = data.get("amount", 0)</div></div>
-            <div class="row r-rem"><div class="ln">14</div><div class="act">DEL</div><div class="cd">    if not invoice_id:
+            <div class="sheet-top"><span>app/validation.py — Exact lines 14–15</span><span>CWE-20 fix</span></div>
+            <div class="row r-keep"><div class="ln">12</div><div class="act">KEEP</div><div class="cd">    invoice_id = str(data.get("invoice_id", ""))
+    amount = data.get("amount", 0)</div></div>
+            <div class="r-say">🎙️ <strong>Say on lines 14–17:</strong> "In the center Editor pane at lines 14 and 15 of app/validation.py, replacing the weak empty check with INVOICE_ID_PATTERN.match and exact type(amount) not in (int, float) or amount &lt;= 0 so booleans, zero, negative numbers, and traversal IDs fail."</div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">    if not invoice_id:
         raise ValueError("Missing invoice_id")</div></div>
             <div class="row r-add"><div class="ln">14</div><div class="act">TYPE</div><div class="cd">    if not INVOICE_ID_PATTERN.match(invoice_id):
         raise ValueError("Invalid invoice_id format")
     if type(amount) not in (int, float) or amount &lt;= 0:
         raise ValueError("Invalid invoice amount")</div></div>
           </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
+          <div class="guard"><strong>Mouse Save:</strong> Click <strong>File → Save</strong> in the top-left menu bar and say it aloud. Pause 1s.</div>
         </div>
+      </div>
+    </section>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">F4: app/storage.py (ONLY 5 Lines!)</span><span class="chunk-sec">5 lines · ~15s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK FILE</span> Click <code class="i">app/storage.py</code> in left Explorer <span class="pause-chip">🟡 1s</span>. 🟣 Say: <em>"Adding canonical Path.resolve() containment on lines 10–12."</em></div>
+    <!-- FILE 4: app/storage.py -->
+    <section id="f4" class="sec">
+      <div class="card" data-k="f4">
+        <div class="card-head">
+          <h2>File 4: app/storage.py (Canonical Path.resolve Containment)</h2>
+          <div class="head-right">
+            <span class="tag t-py">~1 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, clicking <code class="i">app/storage.py</code> to add defense-in-depth canonical path containment with <code class="i">Path.resolve()</code> so no write can ever escape the storage root." <em>(Click → pause 1s)</em>
+          </div>
           <div class="sheet">
-            <div class="row r-rem"><div class="ln">10</div><div class="act">DEL</div><div class="cd">    base_path = Path(base_dir)
+            <div class="sheet-top"><span>app/storage.py — Exact lines 10–12</span><span>CWE-22 fix</span></div>
+            <div class="r-say">🎙️ <strong>Say on lines 10–14:</strong> "In the center Editor pane at lines 10 through 12 of app/storage.py, resolving both base_path and target_path canonically and raising ValueError if base_path is not in target_path.parents."</div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">    base_path = Path(base_dir)
     base_path.mkdir(parents=True, exist_ok=True)
     target_path = Path(os.path.join(str(base_path), f"{record['invoice_id']}.json"))</div></div>
             <div class="row r-add"><div class="ln">10</div><div class="act">TYPE</div><div class="cd">    base_path = Path(base_dir).resolve()
@@ -885,643 +994,442 @@ def verify_webhook_signature(
     if base_path not in target_path.parents:
         raise ValueError("Path traversal blocked")</div></div>
           </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
+          <div class="guard"><strong>Mouse Save:</strong> Click <strong>File → Save</strong> in the top-left menu bar and say it aloud. Pause 1s.</div>
         </div>
-
-        <details class="fullfile">
-          <summary><span>📄 View 100% Complete Final validation.py &amp; storage.py</span><span>Tap to open</span></summary>
-          <pre>=== app/validation.py ===
-from __future__ import annotations
-
-import json
-import re
-
-INVOICE_ID_PATTERN = re.compile(r"^INV-[0-9]{4,8}$")
-
-
-def validate_invoice_payload(raw_body: bytes) -&gt; dict:
-    """Parse and validate incoming invoice webhook JSON payload."""
-    data = json.loads(raw_body.decode("utf-8"))
-    invoice_id = str(data.get("invoice_id", ""))
-    amount = data.get("amount", 0)
-    if not INVOICE_ID_PATTERN.match(invoice_id):
-        raise ValueError("Invalid invoice_id format")
-    if type(amount) not in (int, float) or amount &lt;= 0:
-        raise ValueError("Invalid invoice amount")
-    return {
-        "event_id": str(data.get("event_id", "")),
-        "invoice_id": invoice_id,
-        "amount": float(amount),
-        "currency": str(data.get("currency", "USD")),
-    }
-
-=== app/storage.py ===
-from __future__ import annotations
-
-import json
-import os
-from pathlib import Path
-
-
-def save_invoice_record(record: dict, base_dir: str | Path) -&gt; Path:
-    """Persist validated invoice record as a JSON file."""
-    base_path = Path(base_dir).resolve()
-    base_path.mkdir(parents=True, exist_ok=True)
-    target_path = (base_path / f"{record['invoice_id']}.json").resolve()
-    if base_path not in target_path.parents:
-        raise ValueError("Path traversal blocked")
-    with open(target_path, "w", encoding="utf-8") as fh:
-        json.dump(record, fh)
-    return target_path</pre>
-        </details>
       </div>
     </section>
 
-    <!-- ==================== PAGE 14 / 20 ==================== -->
-    <section class="page" data-title="14/20 🛠️ Step 3 — F5: rate_limit.py (3 Tiny Chunks)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 14 / 20</span>
-        <h2 class="pg-title">🛠️ Step 3 — F5: app/rate_limit.py (3 Tiny Chunks!)</h2>
-        <span class="pg-time">17:00 – 19:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-click"><span class="lbl">🟠 CLICK FILE</span> Click <code class="i">app/rate_limit.py</code> in left Explorer <span class="pause-chip">🟡 1s</span> — <strong>DO NOT touch __init__ lines 9–12!</strong></div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Chunk 1 of 3 — OrderedDict + Loopback Proxy Check</span><span class="chunk-sec">4 lines · ~14s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK</span> "Importing <code class="i">OrderedDict</code> on line 4, updating lines 14–15 to <code class="i">OrderedDict()</code>, and restricting XFF trust on line 19 to loopback."</div>
-          <div class="sheet">
-            <div class="row r-keep"><div class="ln">3</div><div class="act">KEEP</div><div class="cd">import time</div></div>
-            <div class="row r-add"><div class="ln">4</div><div class="act">TYPE</div><div class="cd">from collections import OrderedDict</div></div>
-            <div class="row r-rem"><div class="ln">14</div><div class="act">DEL</div><div class="cd">        self.request_log: dict[str, list[float]] = {}
-        self.seen_events: set[str] = set()</div></div>
-            <div class="row r-add"><div class="ln">14</div><div class="act">TYPE</div><div class="cd">        self.request_log: OrderedDict[str, list[float]] = OrderedDict()
-        self.seen_events: OrderedDict[str, float] = OrderedDict()</div></div>
-            <div class="row r-rem"><div class="ln">19</div><div class="act">DEL</div><div class="cd">        if forwarded:</div></div>
-            <div class="row r-add"><div class="ln">19</div><div class="act">TYPE</div><div class="cd">        if forwarded and remote_addr in {"127.0.0.1", "::1"}:</div></div>
+    <!-- FILE 5: app/rate_limit.py -->
+    <section id="f5" class="sec">
+      <div class="card" data-k="f5">
+        <div class="card-head">
+          <h2>File 5: app/rate_limit.py (Trusted Proxy + Bounded OrderedDict TTL)</h2>
+          <div class="head-right">
+            <span class="tag t-py">~3 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
           </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK (RESETS 45s!)</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
         </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Chunk 2 of 3 — Add 3-Line IP Cap in check_rate_limit</span><span class="chunk-sec">3 lines · ~10s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK</span> "Right after <code class="i">history.append(now)</code>, moving active IP to the end and evicting oldest IPs above 250."</div>
-          <div class="sheet">
-            <div class="row r-keep"><div class="ln">30</div><div class="act">KEEP</div><div class="cd">        history.append(now)</div></div>
-            <div class="row r-add"><div class="ln">31</div><div class="act">TYPE</div><div class="cd">        self.request_log.move_to_end(client_ip)
-        while len(self.request_log) &gt; 250:
-            self.request_log.popitem(last=False)</div></div>
-            <div class="row r-keep"><div class="ln">34</div><div class="act">KEEP</div><div class="cd">        return True</div></div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, clicking <code class="i">app/rate_limit.py</code> to apply our winning bounded <code class="i">OrderedDict</code> TTL cache from Benchmark 3 and restrict <code class="i">X-Forwarded-For</code> trust to loopback proxies." <em>(Click → pause 1s)</em>
           </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK (RESETS 45s!)</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Chunk 3 of 3 — Implement Bounded TTL is_replay</span><span class="chunk-sec">8 short lines · ~20s</span></div>
-          <div class="act-blk b-speak"><span class="lbl">🟣 SPEAK</span> "Replacing the <code class="i">return False</code> stub in <code class="i">is_replay</code> with 300-second TTL pruning and bounded event eviction."</div>
           <div class="sheet">
-            <div class="row r-rem"><div class="ln">37</div><div class="act">DEL</div><div class="cd">        # Replay deduplication not yet enforced in baseline
-        return False</div></div>
-            <div class="row r-add"><div class="ln">37</div><div class="act">TYPE</div><div class="cd">        now = now_ts if now_ts is not None else time.time()
-        while self.seen_events and now - next(iter(self.seen_events.values())) &gt; 300:
-            self.seen_events.popitem(last=False)
-        if event_id in self.seen_events:
-            return True
-        self.seen_events[event_id] = now
-        while len(self.seen_events) &gt; self.max_entries - 250:
-            self.seen_events.popitem(last=False)
-        return False</div></div>
-          </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <details class="fullfile">
-          <summary><span>📄 View 100% Complete Final app/rate_limit.py (Lines 1–48)</span><span>Tap to open</span></summary>
-          <pre>from __future__ import annotations
-
-import time
-from collections import OrderedDict
-
-
-class InMemoryRateLimiter:
-    """Single-node in-memory burst limiter and replay tracker."""
-
-    def __init__(self, limit_per_min: int = 60, max_entries: int = 1000, window_sec: int = 60):
+            <div class="sheet-top"><span>app/rate_limit.py — Bounded &le;1,000 entries, zero Redis</span><span>OrderedDict</span></div>
+            <div class="row r-keep"><div class="ln">1</div><div class="act">KEEP</div><div class="cd">from __future__ import annotations</div></div>
+            <div class="r-say">🎙️ <strong>Say on line 3:</strong> "In the center Editor pane at line 3 of app/rate_limit.py, importing OrderedDict from collections for O(1) TTL and LRU eviction."</div>
+            <div class="row r-add"><div class="ln">3</div><div class="act">TYPE</div><div class="cd">from collections import OrderedDict</div></div>
+            <div class="row r-keep"><div class="ln">4</div><div class="act">KEEP</div><div class="cd">import time</div></div>
+            <div class="r-say">🎙️ <strong>Say while updating __init__ (lines 9–18):</strong> "Updating __init__ with a 300-second replay TTL, loopback trusted_proxies, a 250-IP / 750-event split capped at max_entries, and OrderedDict containers."</div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">    def __init__(self, limit_per_min: int = 60, max_entries: int = 1000, window_sec: int = 60):
         self.limit_per_min = limit_per_min
         self.max_entries = max_entries
         self.window_sec = window_sec
+        self.request_log: dict[str, list[float]] = {}
+        self.seen_events: set[str] = set()</div></div>
+            <div class="row r-add"><div class="ln">9</div><div class="act">TYPE</div><div class="cd">    def __init__(self, limit_per_min: int = 60, max_entries: int = 1000, window_sec: int = 60, replay_ttl_sec: int = 300, trusted_proxies: set[str] | None = None):
+        self.limit_per_min, self.max_entries, self.window_sec = limit_per_min, max_entries, window_sec
+        self.replay_ttl_sec, self.trusted_proxies = replay_ttl_sec, trusted_proxies or {"127.0.0.1", "::1"}
+        self.max_ips = min(250, max_entries // 4)
+        self.max_events = max_entries - self.max_ips
         self.request_log: OrderedDict[str, list[float]] = OrderedDict()
-        self.seen_events: OrderedDict[str, float] = OrderedDict()
-
-    def extract_client_ip(self, headers: dict, remote_addr: str) -&gt; str:
-        forwarded = headers.get("X-Forwarded-For", "")
-        if forwarded and remote_addr in {"127.0.0.1", "::1"}:
-            return forwarded.split(",")[0].strip()
-        return remote_addr
-
-    def check_rate_limit(self, headers: dict, remote_addr: str, now_ts: float | None = None) -&gt; bool:
-        now = now_ts if now_ts is not None else time.time()
-        client_ip = self.extract_client_ip(headers, remote_addr)
-        history = self.request_log.setdefault(client_ip, [])
+        self.seen_events: OrderedDict[str, float] = OrderedDict()</div></div>
+            <div class="r-say">🎙️ <strong>Say on extract_client_ip:</strong> "In extract_client_ip, adding and remote_addr in self.trusted_proxies so external callers cannot spoof X-Forwarded-For."</div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">        if forwarded:</div></div>
+            <div class="row r-add"><div class="ln">19</div><div class="act">TYPE</div><div class="cd">        if forwarded and remote_addr in self.trusted_proxies:</div></div>
+            <div class="r-say">🎙️ <strong>Say while updating check_rate_limit &amp; is_replay:</strong> "Updating check_rate_limit to enforce LRU eviction above max_ips, and implementing is_replay to prune expired entries over replay_ttl_sec, block duplicates, and cap seen_events at max_events."</div>
+            <div class="row r-rem"><div class="ln">—</div><div class="act">DEL</div><div class="cd">        history = self.request_log.setdefault(client_ip, [])
         history[:] = [t for t in history if now - t &lt; self.window_sec]
         if len(history) &gt;= self.limit_per_min:
             return False
         history.append(now)
-        self.request_log.move_to_end(client_ip)
-        while len(self.request_log) &gt; 250:
-            self.request_log.popitem(last=False)
+        return True
+
+    def is_replay(self, event_id: str, now_ts: float | None = None) -&gt; bool:
+        # Replay deduplication not yet enforced in baseline
+        return False</div></div>
+            <div class="row r-add"><div class="ln">25</div><div class="act">TYPE</div><div class="cd">        hist = [t for t in self.request_log.get(client_ip, []) if now - t &lt; self.window_sec]
+        if len(hist) &gt;= self.limit_per_min:
+            self.request_log[client_ip] = hist; self.request_log.move_to_end(client_ip)
+            return False
+        hist.append(now); self.request_log[client_ip] = hist; self.request_log.move_to_end(client_ip)
+        while len(self.request_log) &gt; self.max_ips: self.request_log.popitem(last=False)
         return True
 
     def is_replay(self, event_id: str, now_ts: float | None = None) -&gt; bool:
         now = now_ts if now_ts is not None else time.time()
-        while self.seen_events and now - next(iter(self.seen_events.values())) &gt; 300:
+        while self.seen_events and now - next(iter(self.seen_events.values())) &gt; self.replay_ttl_sec:
             self.seen_events.popitem(last=False)
-        if event_id in self.seen_events:
-            return True
-        self.seen_events[event_id] = now
-        while len(self.seen_events) &gt; self.max_entries - 250:
-            self.seen_events.popitem(last=False)
-        return False
-
-    def tracked_entry_count(self) -&gt; int:
-        return len(self.request_log) + len(self.seen_events)</pre>
-        </details>
+        if event_id in self.seen_events: return True
+        self.seen_events[event_id] = now; self.seen_events.move_to_end(event_id)
+        while len(self.seen_events) &gt; self.max_events: self.seen_events.popitem(last=False)
+        return False</div></div>
+          </div>
+          <div class="guard"><strong>Mouse Save:</strong> Click <strong>File → Save</strong> in the top-left menu bar and say it aloud. Pause 1s.</div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 15 / 20 ==================== -->
-    <section class="page" data-title="15/20 🛠️ Step 3 — F6: main.py + Quick Check">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 15 / 20</span>
-        <h2 class="pg-title">🛠️ Step 3 — F6: app/main.py (ONLY 2 Lines!) + Check</h2>
-        <span class="pg-time">19:00 – 19:50</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">F6: app/main.py — Catch ValueError as HTTP 400</span><span class="chunk-sec">2 lines · ~8s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK FILE</span> Click <code class="i">app/main.py</code> in left Explorer → scroll to line 62 <span class="pause-chip">🟡 1s</span>. 🟣 Say: <em>"Adding except ValueError right above except OSError on line 63 so storage path blocks return HTTP 400."</em></div>
+    <!-- FILE 6: app/main.py -->
+    <section id="f6" class="sec">
+      <div class="card" data-k="f6">
+        <div class="card-head">
+          <h2>File 6: app/main.py (2-Line Clean 400 Storage Guard)</h2>
+          <div class="head-right">
+            <span class="tag t-py">~1 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, clicking <code class="i">app/main.py</code> and scrolling down in the center Editor pane to line 59 so any <code class="i">ValueError</code> from storage containment returns HTTP 400 cleanly." <em>(Click → pause 1s)</em>
+          </div>
           <div class="sheet">
-            <div class="row r-keep"><div class="ln">62</div><div class="act">KEEP</div><div class="cd">                record["saved_path"] = str(saved)</div></div>
-            <div class="row r-add"><div class="ln">63</div><div class="act">TYPE</div><div class="cd">            except ValueError as exc:
-                return 400, {"error": str(exc)}</div></div>
-            <div class="row r-keep"><div class="ln">65</div><div class="act">KEEP</div><div class="cd">            except OSError as exc:</div></div>
-          </div>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span> — All 6 patches complete!</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Quick Mid-Way Check (Verify 0 Syntax Errors!)</span><span class="chunk-sec">1 line · ~5s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK BOTTOM TERMINAL TAB</span> Click <strong>TERMINAL</strong> <span class="pause-chip">🟡 1s</span> → press Up-Arrow or run:</div>
-          <pre class="cmd">python3 -m unittest -v tests/test_functional.py</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY</span> Expect: <strong>Ran 4 tests ... OK</strong> — proves zero indentation/syntax errors across all 6 patched files!</div>
-        </div>
-
-        <details class="fullfile">
-          <summary><span>📄 View Lines 55–68 of app/main.py</span><span>Tap to open</span></summary>
-          <pre>        if record.get("event_id") and self.limiter.is_replay(record["event_id"], now_ts=now):
-            return 409, {"error": "duplicate_event"}
-
-        if persist:
-            try:
+            <div class="sheet-top"><span>app/main.py — Clean 2-line addition</span><span>Lines 56–62</span></div>
+            <div class="row r-keep"><div class="ln">56</div><div class="act">KEEP</div><div class="cd">            try:
                 saved = save_invoice_record(record, self.storage_dir)
-                record["saved_path"] = str(saved)
-            except ValueError as exc:
-                return 400, {"error": str(exc)}
-            except OSError as exc:
-                return 500, {"error": f"storage_error: {exc}"}
-
-        return 200, {"status": "accepted", "record": record}</pre>
-        </details>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 16 / 20 ==================== -->
-    <section class="page" data-title="16/20 🧪 Step 4A: test_security.py (Tests 1–3)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 16 / 20</span>
-        <h2 class="pg-title">🧪 Step 4A: test_security.py — Setup &amp; Tests 1–3</h2>
-        <span class="pg-time">19:50 – 21:20</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">1. Self-Copy Setup + 3-Line Helper</span><span class="chunk-sec">Mouse Copy + 3 lines</span></div>
-          <div class="act-blk b-click">
-            <span class="lbl">🟠 NARRATE COPY/PASTE FROM tests/test_functional.py!</span><br/>
-            🟣 Say: <em>"<strong>Step 4:</strong> Opening tests/test_functional.py to reuse the imports and setUp/tearDown boilerplate via Edit → Copy, then right-clicking tests in left Explorer, creating test_security.py, and pasting via Edit → Paste."</em><br/>
-            Rename class to <code class="i">TestInvoiceGatewaySecurity</code>, add <code class="i">from pathlib import Path</code> + <code class="i">from app.storage import save_invoice_record</code>, add this 3-line helper, and click <strong>File → Save</strong>!
+                record["saved_path"] = str(saved)</div></div>
+            <div class="r-say">🎙️ <strong>Say on lines 59–60:</strong> "Right above except OSError on line 59 of app/main.py, adding except ValueError to return HTTP 400 cleanly if storage blocks a traversal path."</div>
+            <div class="row r-add"><div class="ln">59</div><div class="act">TYPE</div><div class="cd">            except ValueError as exc:
+                return 400, {"error": str(exc)}</div></div>
+            <div class="row r-keep"><div class="ln">61</div><div class="act">KEEP</div><div class="cd">            except OSError as exc:
+                return 500, {"error": f"storage_error: {exc}"}</div></div>
           </div>
-          <pre class="cmd">    def _call(self, hdrs, payload, ip="127.0.0.1", now=None):
-        body = json.dumps(payload).encode("utf-8")
-        return self.gw.handle_webhook(hdrs, body, remote_addr=ip, now_ts=now or self.now)[0]</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">2. Test 1 — Prefix Forgery Blocked (401)</span><span class="chunk-sec">5 lines · ~14s</span></div>
-          <pre class="cmd">    def test_1_prefix_forgery_blocked(self):
-        p = {"event_id": "e1", "invoice_id": "INV-1001", "amount": 50.0}
-        ts = str(int(self.now))
-        sig = compute_signature(self.secret, json.dumps(p).encode(), ts)[:2]
-        self.assertEqual(self._call({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": sig}, p), 401)</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">3. Test 2 — Stale &amp; Missing Timestamp Blocked (401)</span><span class="chunk-sec">7 lines · ~18s</span></div>
-          <pre class="cmd">    def test_2_stale_and_missing_ts_blocked(self):
-        p = {"event_id": "e2", "invoice_id": "INV-1002", "amount": 50.0}
-        old = str(int(self.now - 900))
-        sig_old = compute_signature(self.secret, json.dumps(p).encode(), old)
-        sig_no = compute_signature(self.secret, json.dumps(p).encode(), None)
-        self.assertEqual(self._call({"X-Webhook-Timestamp": old, "X-Webhook-Signature": sig_old}, p), 401)
-        self.assertEqual(self._call({"X-Webhook-Signature": sig_no}, p), 401)</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">4. Test 3 — Valid Legacy ERP Allowed (200)</span><span class="chunk-sec">4 lines · ~12s</span></div>
-          <pre class="cmd">    def test_3_legacy_erp_allowed(self):
-        p = {"event_id": "e3", "invoice_id": "INV-1003", "amount": 90.0}
-        sig = compute_signature(self.secret, json.dumps(p).encode(), None)
-        self.assertEqual(self._call({"X-Partner-ID": "erp-legacy-01", "X-Webhook-Signature": sig}, p), 200)</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
+          <div class="guard"><strong>Mouse Save:</strong> Click <strong>File → Save</strong> in the top-left menu bar and say <em>"All gateway and proxy patches are saved."</em> Pause 1s.</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 17 / 20 ==================== -->
-    <section class="page" data-title="17/20 🧪 Step 4B: test_security.py (Tests 4–6)">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 17 / 20</span>
-        <h2 class="pg-title">🧪 Step 4B: test_security.py — Tests 4, 5 &amp; 6</h2>
-        <span class="pg-time">21:20 – 22:45</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">5. Test 4 — Traversal, Boolean True &amp; Negative Blocked</span><span class="chunk-sec">8 lines · ~20s</span></div>
-          <pre class="cmd">    def test_4_traversal_and_bool_blocked(self):
-        ts = str(int(self.now))
-        for inv, amt in [("....//....//tmp/x", 10.0), ("INV-1004", True), ("INV-1005", -5.0)]:
-            p = {"event_id": f"e-{inv}", "invoice_id": inv, "amount": amt}
-            sig = compute_signature(self.secret, json.dumps(p).encode(), ts)
-            self.assertEqual(self._call({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": sig}, p), 400)
-        with self.assertRaises(ValueError):
-            save_invoice_record({"invoice_id": "../../etc/passwd"}, Path(self.tmp.name))</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
+    <!-- FILE 7: tests/test_security.py -->
+    <section id="f7" class="sec">
+      <div class="card" data-k="f7">
+        <div class="card-head">
+          <h2>File 7: tests/test_security.py (Compact 6-Test Security Regression Suite)</h2>
+          <div class="head-right">
+            <span class="tag t-py">~3 Min</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
         </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Click Script</span>
+            "In the left <strong>Explorer</strong> sidebar of Positron, I'm right-clicking the <code class="i">tests</code> folder, selecting <strong>New File</strong>, typing <code class="i">test_security.py</code>, and pressing Enter to write six concise security regression tests." <em>(Right-click → pause 1s)</em>
+          </div>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">6. Test 5 — Duplicate Replay Blocked (409)</span><span class="chunk-sec">6 lines · ~16s</span></div>
-          <pre class="cmd">    def test_5_replay_blocked(self):
-        ts = str(int(self.now))
-        p = {"event_id": "evt-dup", "invoice_id": "INV-1006", "amount": 25.0}
-        h = {"X-Webhook-Timestamp": ts, "X-Webhook-Signature": compute_signature(self.secret, json.dumps(p).encode(), ts)}
-        self.assertEqual(self._call(h, p, now=self.now), 200)
-        self.assertEqual(self._call(h, p, now=self.now + 10), 409)</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">7. Test 6 — Spoofed XFF Burst Throttled Under 1,000 Cap</span><span class="chunk-sec">8 lines · ~20s</span></div>
-          <pre class="cmd">    def test_6_spoofed_xff_throttled_under_cap(self):
-        ts = str(int(self.now))
-        sts = []
-        for i in range(65):
-            p = {"event_id": f"b-{i}", "invoice_id": f"INV-{2000 + i}", "amount": 10.0}
-            sig = compute_signature(self.secret, json.dumps(p).encode(), ts)
-            sts.append(self._call({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": sig, "X-Forwarded-For": f"10.0.0.{i}"}, p, ip="198.51.100.77"))
-        self.assertIn(429, sts)
-        self.assertLessEqual(self.gw.limiter.tracked_entry_count(), 1000)</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span> — All 6 tests saved!</div>
-        </div>
-
-        <details class="fullfile">
-          <summary><span>📄 View 100% Complete Final tests/test_security.py</span><span>Tap to open</span></summary>
-          <pre>from __future__ import annotations
-
-import json
-import tempfile
-import unittest
+          <div class="sheet">
+            <div class="sheet-top"><span>tests/test_security.py — Short, clean, low typing time</span><span>6 tests</span></div>
+            <div class="r-say">🎙️ <strong>Say while typing setup (lines 1–12):</strong> "Importing json, tempfile, unittest, Path, compute_signature, InvoiceGateway, and save_invoice_record, and creating a fresh temporary gateway per test."</div>
+            <div class="row r-add"><div class="ln">1</div><div class="act">TYPE</div><div class="cd">import json, tempfile, unittest
 from pathlib import Path
-
 from app.auth import compute_signature
 from app.main import InvoiceGateway
 from app.storage import save_invoice_record
 
-
-class TestInvoiceGatewaySecurity(unittest.TestCase):
+class TestGatewaySecurity(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.gw = InvoiceGateway(storage_dir=self.tmp.name)
-        self.secret = self.gw.secret
-        self.now = 1765770000.0
+        self.sec, self.now = self.gw.secret, 1765770000.0
+    def tearDown(self): self.tmp.cleanup()</div></div>
 
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def _call(self, hdrs, payload, ip="127.0.0.1", now=None):
-        body = json.dumps(payload).encode("utf-8")
-        return self.gw.handle_webhook(hdrs, body, remote_addr=ip, now_ts=now or self.now)[0]
-
-    def test_1_prefix_forgery_blocked(self):
-        p = {"event_id": "e1", "invoice_id": "INV-1001", "amount": 50.0}
+            <div class="r-say">🎙️ <strong>Say while typing Tests 1–3 (Auth &amp; Legacy):</strong> "Writing test 1 for 2-char prefix forgery, test 2 for stale and unknown missing timestamps, and test 3 confirming valid legacy ERP partners still return 200."</div>
+            <div class="row r-add"><div class="ln">13</div><div class="act">TYPE</div><div class="cd">    def test_1_blocks_prefix_forgery(self):
+        b = json.dumps({"event_id": "e1", "invoice_id": "INV-1001", "amount": 50.0}).encode()
         ts = str(int(self.now))
-        sig = compute_signature(self.secret, json.dumps(p).encode(), ts)[:2]
-        self.assertEqual(self._call({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": sig}, p), 401)
+        self.assertEqual(self.gw.handle_webhook({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": compute_signature(self.sec, b, ts)[:2]}, b, now_ts=self.now)[0], 401)
 
-    def test_2_stale_and_missing_ts_blocked(self):
-        p = {"event_id": "e2", "invoice_id": "INV-1002", "amount": 50.0}
+    def test_2_blocks_stale_or_missing_ts(self):
+        b = json.dumps({"event_id": "e2", "invoice_id": "INV-1002", "amount": 50.0}).encode()
         old = str(int(self.now - 900))
-        sig_old = compute_signature(self.secret, json.dumps(p).encode(), old)
-        sig_no = compute_signature(self.secret, json.dumps(p).encode(), None)
-        self.assertEqual(self._call({"X-Webhook-Timestamp": old, "X-Webhook-Signature": sig_old}, p), 401)
-        self.assertEqual(self._call({"X-Webhook-Signature": sig_no}, p), 401)
+        self.assertEqual(self.gw.handle_webhook({"X-Webhook-Timestamp": old, "X-Webhook-Signature": compute_signature(self.sec, b, old)}, b, now_ts=self.now)[0], 401)
+        self.assertEqual(self.gw.handle_webhook({"X-Webhook-Signature": compute_signature(self.sec, b, None)}, b, now_ts=self.now)[0], 401)
 
-    def test_3_legacy_erp_allowed(self):
-        p = {"event_id": "e3", "invoice_id": "INV-1003", "amount": 90.0}
-        sig = compute_signature(self.secret, json.dumps(p).encode(), None)
-        self.assertEqual(self._call({"X-Partner-ID": "erp-legacy-01", "X-Webhook-Signature": sig}, p), 200)
+    def test_3_allows_legacy_erp(self):
+        b = json.dumps({"event_id": "e3", "invoice_id": "INV-1003", "amount": 90.0}).encode()
+        self.assertEqual(self.gw.handle_webhook({"X-Partner-ID": "erp-legacy-01", "X-Webhook-Signature": compute_signature(self.sec, b, None)}, b, now_ts=self.now)[0], 200)</div></div>
 
-    def test_4_traversal_and_bool_blocked(self):
+            <div class="r-say">🎙️ <strong>Say while typing Tests 4–6 (Validation, Replay &amp; Burst/Cap):</strong> "Writing test 4 for nested traversal, boolean True, negative amount, and direct storage escape; test 5 for duplicate replay 409; and test 6 for spoofed XFF 429 throttling under the 1,000-entry cap."</div>
+            <div class="row r-add"><div class="ln">27</div><div class="act">TYPE</div><div class="cd">    def test_4_blocks_traversal_and_bool(self):
         ts = str(int(self.now))
         for inv, amt in [("....//....//tmp/x", 10.0), ("INV-1004", True), ("INV-1005", -5.0)]:
-            p = {"event_id": f"e-{inv}", "invoice_id": inv, "amount": amt}
-            sig = compute_signature(self.secret, json.dumps(p).encode(), ts)
-            self.assertEqual(self._call({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": sig}, p), 400)
-        with self.assertRaises(ValueError):
-            save_invoice_record({"invoice_id": "../../etc/passwd"}, Path(self.tmp.name))
+            b = json.dumps({"event_id": f"e-{inv}", "invoice_id": inv, "amount": amt}).encode()
+            self.assertEqual(self.gw.handle_webhook({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": compute_signature(self.sec, b, ts)}, b, now_ts=self.now)[0], 400)
+        with self.assertRaises(ValueError): save_invoice_record({"invoice_id": "../../etc/passwd"}, Path(self.tmp.name))
 
-    def test_5_replay_blocked(self):
-        ts = str(int(self.now))
-        p = {"event_id": "evt-dup", "invoice_id": "INV-1006", "amount": 25.0}
-        h = {"X-Webhook-Timestamp": ts, "X-Webhook-Signature": compute_signature(self.secret, json.dumps(p).encode(), ts)}
-        self.assertEqual(self._call(h, p, now=self.now), 200)
-        self.assertEqual(self._call(h, p, now=self.now + 10), 409)
+    def test_5_blocks_replay(self):
+        ts, b = str(int(self.now)), json.dumps({"event_id": "dup", "invoice_id": "INV-1006", "amount": 25.0}).encode()
+        h = {"X-Webhook-Timestamp": ts, "X-Webhook-Signature": compute_signature(self.sec, b, ts)}
+        self.assertEqual(self.gw.handle_webhook(h, b, now_ts=self.now)[0], 200)
+        self.assertEqual(self.gw.handle_webhook(h, b, now_ts=self.now + 10)[0], 409)
 
-    def test_6_spoofed_xff_throttled_under_cap(self):
+    def test_6_throttles_spoofed_xff_under_cap(self):
         ts = str(int(self.now))
-        sts = []
-        for i in range(65):
-            p = {"event_id": f"b-{i}", "invoice_id": f"INV-{2000 + i}", "amount": 10.0}
-            sig = compute_signature(self.secret, json.dumps(p).encode(), ts)
-            sts.append(self._call({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": sig, "X-Forwarded-For": f"10.0.0.{i}"}, p, ip="198.51.100.77"))
-        self.assertIn(429, sts)
-        self.assertLessEqual(self.gw.limiter.tracked_entry_count(), 1000)</pre>
-        </details>
+        sts = [self.gw.handle_webhook({"X-Webhook-Timestamp": ts, "X-Webhook-Signature": compute_signature(self.sec, (b := json.dumps({"event_id": f"b-{i}", "invoice_id": f"INV-{2000+i}", "amount": 10.0}).encode()), ts), "X-Forwarded-For": f"10.0.0.{i}"}, b, remote_addr="198.51.100.77", now_ts=self.now)[0] for i in range(65)]
+        self.assertIn(429, sts); self.assertLessEqual(self.gw.limiter.tracked_entry_count(), 1000)</div></div>
+          </div>
+          <div class="guard"><strong>Mouse Save:</strong> Click <strong>File → Save</strong> in the top-left menu bar and say it aloud. Pause 1s.</div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 18 / 20 ==================== -->
-    <section class="page" data-title="18/20 ✅ Step 5: 10/10 Tests + 2-Part Replay + Diff">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 18 / 20</span>
-        <h2 class="pg-title">✅ Step 5: 10/10 Tests, 2-Part Replay &amp; Diff Audit</h2>
-        <span class="pg-time">22:45 – 25:30</span>
-      </div>
-      <div class="pg-body">
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">5.1 — Run All 10 Tests in TERMINAL</span><span class="chunk-sec">1 line · ~6s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK TERMINAL</span> 🟣 Say: <em>"<strong>Step 5:</strong> Clicking the Terminal tab in Positron's bottom panel to run all 10 functional and security tests."</em> <span class="pause-chip">🟡 1s</span></div>
+    <!-- PHASE 4: VERIFY + AFTER-FIX REPLAY + DIFF + REPORT + EPILOGUE -->
+    <section id="verify" class="sec">
+      <div class="card" data-k="ver">
+        <div class="card-head">
+          <h2>Phase 4 — Verify 10/10 Tests, After-Fix Replay, Diff, Report &amp; Epilogue</h2>
+          <div class="head-right">
+            <span class="tag t-run">21:00 – 31:00</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="say-box">
+            <span class="k">🎙️ Step 4.1 — Run All 10 Tests (Functional + New Security)</span>
+            "Step 4: I'll now verify all tests and replay the full 2,340-entry incident dataset against the patched service. In the bottom panel of Positron, I'm clicking the <strong>Terminal</strong> tab and running <code class="i">python3 -m unittest discover -s tests -v</code>. I expect all 10 tests—4 functional and 6 security—to pass." <em>(Click Terminal → pause 1s)</em>
+          </div>
           <pre class="cmd">python3 -m unittest discover -s tests -v</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY</span> Expect: <strong>Ran 10 tests ... OK</strong>!</div>
-        </div>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">5.2A — Replay Part A: Access Log (8 Short Lines, NO Monster Line!)</span><span class="chunk-sec">8 lines · ~18s</span></div>
-          <div class="act-blk b-click"><span class="lbl">🟠 CLICK CONSOLE</span> Click <strong>CONSOLE</strong> tab <span class="pause-chip">🟡 1s</span> → replay all 1,260 access requests:</div>
-          <pre class="cmd">import tempfile
+          <div class="say-box" style="margin-top:9px;">
+            <span class="k">🎙️ Step 4.2 — Compact Full After-Fix Replay (2,340 Requests!)</span>
+            "All 10 tests passed with zero functional regressions! Still in the bottom <strong>Terminal</strong> tab, I'm replaying all 1,260 access-log entries and 1,080 webhook audit events through the patched <code class="i">InvoiceGateway</code> to record after-fix metrics."
+          </div>
+          <pre class="cmd">python3 -c '
+import json, re, time, tempfile
+from pathlib import Path
 from app.main import InvoiceGateway
-tmp = tempfile.TemporaryDirectory()
-gw = InvoiceGateway(storage_dir=tmp.name)
-burst_429 = 0
-for i, r in enumerate(access_df.itertuples()):
-    ts = (1765770300.0 + (i - 900) * 0.12) if i &gt;= 900 else (1765770000.0 + i)
-    if not gw.limiter.check_rate_limit({"X-Forwarded-For": r.xff}, r.ip, now_ts=ts):
-        burst_429 += 1
-print("AFTER-FIX Burst 429s:", burst_429, "/ 360")</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY + 3s PAUSE</span> Expect: <code class="i">AFTER-FIX Burst 429s: 180 / 360</code>.</div>
-        </div>
+with tempfile.TemporaryDirectory() as tmp:
+    gw = InvoiceGateway(storage_dir=tmp)
+    pat = re.compile(r"^(\S+) .*? xff=\"(.*?)\"")
+    acc_429 = sum(not gw.limiter.check_rate_limit({"X-Forwarded-For": m.group(2)}, m.group(1), now_ts=(1765770300.0 + (i-900)*0.12 if i&gt;=900 else 1765770000.0+i)) for i, l in enumerate(Path("logs/gateway_access.log").read_text().splitlines()) if (m := pat.match(l)))
+    gw2 = InvoiceGateway(storage_dir=tmp)
+    evs = sorted([json.loads(l) for l in Path("logs/webhook_audit.jsonl").read_text().splitlines()], key=lambda r: r["ts"])
+    cnt, lats, pk, leg = {}, [], 0, 0
+    for e in evs:
+        t0 = time.perf_counter(); st, _ = gw2.handle_webhook(e["headers"], e["body"].encode(), remote_addr=e["remote_addr"], now_ts=e["ts"])
+        lats.append((time.perf_counter()-t0)*1000); cnt[st] = cnt.get(st,0)+1; pk = max(pk, gw2.limiter.tracked_entry_count())
+        if e["headers"].get("X-Partner-ID") and st == 200: leg += 1
+    lats.sort()
+    print(f"Burst 429: {acc_429}/360 | Statuses: {cnt} | Legacy: {leg}/210 | Peak: {pk}/1000 | p99: {lats[int(len(lats)*0.99)]:.3f} ms")
+'</pre>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">5.2B — Replay Part B: Audit Log (10 Short Lines!)</span><span class="chunk-sec">10 lines · ~22s</span></div>
-          <pre class="cmd">gw2 = InvoiceGateway(storage_dir=tmp.name)
-cnt, lats, pk, leg_ok = {}, [], 0, 0
-for r in audit_df.sort_values("ts").itertuples():
-    t0 = time.perf_counter()
-    st, _ = gw2.handle_webhook(r.headers, r.body.encode(), remote_addr=r.remote_addr, now_ts=r.ts)
-    lats.append((time.perf_counter() - t0) * 1000)
-    cnt[st] = cnt.get(st, 0) + 1
-    pk = max(pk, gw2.limiter.tracked_entry_count())
-    if r.partner and st == 200: leg_ok += 1
-lats.sort()
-print("Statuses:", cnt, "| Legacy OK:", leg_ok, "/ 210 | Peak:", pk, "/ 1000 | p99:", round(lats[int(len(lats)*0.99)], 3), "ms")
-tmp.cleanup()</pre>
-          <div class="act-blk b-ver"><span class="lbl">🔵 VERIFY + READ ALOUD</span> Expect: <code class="i">Statuses: {200: 930, 409: 55, 401: 45, 400: 50} | Legacy OK: 210 / 210 | Peak: 524 / 1000 | p99 &lt; 5 ms</code>.</div>
-        </div>
+          <div class="say-box" style="margin-top:9px;">
+            <span class="k">🎙️ Step 4.3 — Mouse-Driven Git Diff Audit in Left Source Control Pane</span>
+            "In the bottom Terminal output, all numbers pass every limit: <strong>180/360</strong> spoofed burst requests throttled (429), <strong>45/45</strong> forged signatures rejected (401), <strong>50/50</strong> malformed payloads rejected (400), <strong>55/55</strong> replays blocked (409), <strong>210/210</strong> legacy ERP webhooks accepted (0% false rejections), peak tracked entries well under 1,000, and p99 latency far under 5 ms.<br/><br/>
+            Now I'm clicking the <strong>Source Control</strong> icon in the far-left Activity Bar of Positron and clicking through our modified files (<code class="i">nginx.conf</code>, <code class="i">auth.py</code>, <code class="i">validation.py</code>, <code class="i">storage.py</code>, <code class="i">rate_limit.py</code>, <code class="i">main.py</code>) to visually audit the diff and confirm clean, surgical edits." <em>(Click 2–3 files slowly with 1s pauses—great mouse time, 0 typing!)</em>
+          </div>
 
-        <div class="act-blk b-click"><span class="lbl">🟠 5.3 MOUSE-ONLY SOURCE CONTROL DIFF AUDIT (0% TYPING!)</span><br/>
-        🟣 Say: <em>"Clicking Source Control on the far-left Activity Bar of Positron to visually audit our diffs across all six modified files."</em> → Click <strong>Source Control</strong> <span class="pause-chip">🟡 1s</span> → click through 3–6 modified files (1s pause each).</div>
-      </div>
-    </section>
+          <div class="say-box">
+            <span class="k">🎙️ Step 4.4 — Write remediation_report.md in Your Own Words</span>
+            "Clicking back to the <strong>Explorer</strong> icon at the top-left of Positron's Activity Bar, right-clicking the <code class="i">invoice-gateway-service</code> root folder, selecting <strong>New File</strong>, and naming it <code class="i">remediation_report.md</code>. I'll write a concise report covering symptoms, CWE root causes, competing benchmark results, after-fix verification metrics, and residual P1 risks." <em>(Keep talking as you type; save via <strong>File → Save</strong>!)</em>
+          </div>
+          <div class="micro-bar">
+            <strong>Concise Outline to Type Naturally (Keep It Tight — ~10–12 Short Bullets):</strong>
+            1) <em>Incident Symptoms</em> (duplicate/malformed invoices, unthrottled bursts, 500 storage errors) ·
+            2) <em>Root Causes &amp; CWEs</em> (CWE-345/208 <code class="i">startswith</code>/<code class="i">==</code>, CWE-20/22 missing regex/type/path containment, untrusted XFF, missing replay TTL) ·
+            3) <em>Benchmark Proof</em> (Naive 30/50 vs Strict 50/50; Strict-All 210/210 legacy breaks vs Scoped 0/210; Unbounded &gt;1,000 vs Bounded &le;1,000 &amp; &lt;5ms p99) ·
+            4) <em>Verification</em> (10/10 tests pass; 2,340-request replay metrics) ·
+            5) <em>Residual P1 Risks</em> (externalize <code class="i">webhook_secret</code> to KMS/Vault; migrate legacy partners to timestamped headers).
+          </div>
 
-    <!-- ==================== PAGE 19 / 20 ==================== -->
-    <section class="page" data-title="19/20 📝 Step 6: Report (3 Tiny Saves) + Goal">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 19 / 20</span>
-        <h2 class="pg-title">📝 Step 6: Report (3 Tiny Saves!) &amp; Goal Check</h2>
-        <span class="pg-time">25:30 – 27:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-click"><span class="lbl">🟠 CREATE remediation_report.md</span> 🟣 Say: <em>"<strong>Step 6:</strong> Clicking Explorer on the far-left Activity Bar, right-clicking empty space, selecting New File, typing remediation_report.md, and pressing Enter."</em> <span class="pause-chip">🟡 1s</span></div>
+          <div class="say-box">
+            <span class="k">🎙️ Step 4.5 — Check Final Outputs Against Goal Document (MANDATORY!)</span>
+            "Clicking <strong>File</strong> in the top-left menu bar and choosing <strong>Save</strong> to save <code class="i">remediation_report.md</code>. Now I'm clicking the <strong>TextEdit</strong> icon in the Dock on the <strong>right side</strong> of my screen to bring back the Goal Document and verify every deliverable against it." <em>(Click TextEdit → pause 1s)</em><br/><br/>
+            "Checking each part of the Goal: we diagnosed all three production symptoms from the 2,340 raw log entries, proved our three security trade-offs under the 0% legacy false-rejection and 1,000-entry / 5 ms p99 limits, hardened Nginx and the Python modules with 10/10 passing tests, and saved <code class="i">remediation_report.md</code> inside <code class="i">invoice-gateway-service</code>."
+          </div>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Report Chunk 1 of 3 — Title, Symptoms &amp; Root Causes</span><span class="chunk-sec">3 lines · ~18s</span></div>
-          <pre class="cmd"># Invoice Gateway Security Remediation Report
+          <div class="guard"><strong>Final Clock Check Before Epilogue:</strong> Confirm HUD reads <strong>16:30 – 38:00</strong> (must be 15:00–50:59). Let your mouse rest—do NOT open your screen recorder until the entire Epilogue finishes!</div>
 
-- Symptoms (2,340 logs): 360 spoofed-XFF bursts, 45 forged 2-4 char sigs, 55 replays, 50 malformed payloads (20 HTTP 500s), 210 legacy ERP webhooks without timestamps.
-- Root Causes: Untrusted XFF in nginx.conf &amp; rate_limit.py; CWE-345/208 startswith &amp; == in auth.py; CWE-20/22 missing regex/type/path containment; stub is_replay().</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK (RESETS 45s!)</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
+          <div class="say-box" style="margin-top:9px;">
+            <span class="k">🎙️ Step 4.6 — Exact Winning Epilogue (~2:00, Max 4:00 — Hands Still!)</span>
+            "With that, I have completed the security audit and hardening of <code class="i">invoice-gateway-service</code>. My finished files are the patched <code class="i">invoice-gateway-service</code> repository—including six new security regression tests—and <code class="i">remediation_report.md</code>, saved in <code class="i">Projects/invoice-gateway-service</code>.<br/><br/>
+            <strong>Verification:</strong> I verified the result with all 10 functional and security unit tests passing and a live replay of all 2,340 logged requests, confirming 180/360 spoofed bursts throttled, 45/45 forged signatures rejected, 50/50 malformed payloads blocked, 55/55 replays caught, 210/210 legacy ERP webhooks accepted with 0% false rejections, peak entries well below 1,000, and p99 latency far below 5 ms.<br/><br/>
+            <strong>Key decisions:</strong> I chose strict allowlist regex plus exact <code class="i">type()</code> and <code class="i">Path.resolve()</code> over a naive denylist/<code class="i">isinstance</code> check that missed 20 of 50 attacks; I chose constant-time <code class="i">hmac.compare_digest</code> with scoped legacy fallback over strict-all timestamping that broke all 210 legacy ERP events; and I chose a bounded TTL <code class="i">OrderedDict</code> over an unbounded set that exceeded the 1,000-entry cap.<br/><br/>
+            <strong>Challenges &amp; quality:</strong> The trickiest part was balancing overlapping proxy, auth, and replay fixes without breaking legacy partners or adding Redis. One remaining production weak spot I documented as a P1 follow-up is externalizing <code class="i">webhook_secret</code> out of JSON config into a secrets manager.<br/><br/>
+            <strong>Hindsight &amp; tip:</strong> Next time I would add structured audit-code counters to <code class="i">InvoiceGateway</code> directly so production dashboards track 401, 409, and 429 spikes in real time. My practical security tip is always benchmark strict rules against real captured partner traffic before deploying an emergency patch.<br/><br/>
+            <strong>The task is now complete.</strong>"
+          </div>
 
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Report Chunk 2 of 3 — Benchmarks &amp; Verification</span><span class="chunk-sec">2 lines · ~18s</span></div>
-          <pre class="cmd">- Benchmarks: Naive 30/50 vs Strict 50/50; Strict-All 210/210 legacy breaks vs Scoped-Legacy 0/210; Unbounded 1,248 keys vs Bounded OrderedDict 524/1,000 (&lt; 1 ms p99).
-- Verification: 10/10 tests pass; 2,340-request replay confirms 180/360 burst 429s, 45/45 401s, 55/55 409s, 50/50 400s, 210/210 legacy 200s (0% breaks), peak 524/1,000, p99 &lt; 5 ms.</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE BREAK (RESETS 45s!)</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="chunk">
-          <div class="chunk-hd"><span class="chunk-title">Report Chunk 3 of 3 — Residual P1 Risks</span><span class="chunk-sec">1 line · ~10s</span></div>
-          <pre class="cmd">- Residual P1 Risks: Move webhook_secret out of config/gateway.json into a secrets vault; migrate legacy ERP partners to timestamped signatures.</pre>
-          <div class="act-blk b-save"><span class="lbl">🟦 MOUSE SAVE</span> Click <strong>File → Save</strong> <span class="pause-chip">🟡 1s</span>.</div>
-        </div>
-
-        <div class="act-blk b-click">
-          <span class="lbl">🟠 DEMONSTRATE RESULTS VS. TEXTEDIT GOAL DOCUMENT</span><br/>
-          🟣 Say: <em>"Moving to the right Dock and clicking TextEdit to compare our finished work against the Goal Document."</em> → Click <strong>TextEdit</strong> <span class="pause-chip">🟡 1s</span><br/>
-          🟣 Say: <em>"Every Goal item is complete: all three symptoms diagnosed from 2,340 logs, all three defense pairs benchmarked under 0% legacy false rejections and 1,000-entry / 5 ms p99 caps, Nginx and five Python modules hardened with 10/10 tests passing, and remediation_report.md saved."</em>
+          <div class="alert-red" style="margin-top:8px; margin-bottom:0;">
+            <strong>STOP PROTOCOL (DO NOT NARRATE THIS PART!):</strong> After saying <em>"The task is now complete."</em>, stay completely silent → wait 2 seconds → click your recorder icon in the right Dock → click <strong>Stop Recording</strong>! Do NOT edit any repo file afterward.
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 20 / 20 ==================== -->
-    <section class="page" data-title="20/20 🏆 Winning Epilogue & Silent Stop">
-      <div class="pg-head">
-        <span class="pg-num">PAGE 20 / 20</span>
-        <h2 class="pg-title">🏆 Winning Epilogue (&lt; 4:00) &amp; Silent Stop</h2>
-        <span class="pg-time t-end">27:00 – 29:00</span>
-      </div>
-      <div class="pg-body">
-        <div class="act-blk b-pause">
-          <span class="lbl">🟡 CLOCK CHECK + HANDS COMPLETELY OFF MOUSE &amp; KEYBOARD!</span><br/>
-          Confirm top HUD clock is <strong>&ge; 16:00</strong> (ideal <strong>24:00–30:00</strong>, strictly inside 15:00–59:59). Take BOTH hands off mouse &amp; keyboard! Do <strong>NOT</strong> restore Recorder until AFTER saying <em>"The task is now complete."</em>
+    <!-- PHASE 5: OFF-CAMERA PACKAGING -->
+    <section id="pack" class="sec">
+      <div class="card" data-k="pack">
+        <div class="card-head">
+          <h2>Phase 5 — Off-Camera Packaging &amp; Submission (After Stopping Recording)</h2>
+          <div class="head-right">
+            <span class="tag t-pro">Post-Recording</span>
+            <label class="done-lbl"><input type="checkbox" /> Done</label>
+          </div>
         </div>
-
-        <div class="act-blk b-speak">
-          <span class="lbl">🟣 SPEAK CALMLY IN YOUR OWN VOICE (~2:00 · STRICTLY &lt; 4:00!)</span><br/>
-          <strong>1. Completed + Files:</strong> "With that, I have completed the security audit and hardening of <code class="i">invoice-gateway-service</code>. My finished deliverables are the patched <code class="i">invoice-gateway-service</code> repository—including six new security regression tests—and <code class="i">remediation_report.md</code>, saved in <code class="i">Projects/invoice-gateway-service</code>."<br/><br/>
-          <strong>2. Verification:</strong> "I verified the result with all 10 functional and security tests passing, a full live replay of all 2,340 logged requests confirming 180 of 360 spoofed bursts throttled, 45 of 45 forged signatures rejected, 55 of 55 replays caught, 50 of 50 malformed payloads blocked, 210 of 210 legacy ERP webhooks accepted with 0% false rejections, peak 524 of 1,000 entries, and p99 latency under 5 milliseconds, plus a full Source Control diff audit."<br/><br/>
-          <strong>3. Key Decisions:</strong> "Three benchmarked choices guided the work: strict regex plus exact <code class="i">type()</code> and canonical <code class="i">Path.resolve()</code> over a naive denylist that missed 20 of 50 attacks; constant-time <code class="i">hmac.compare_digest</code> with scoped legacy fallback over strict-all timestamping that broke all 210 legacy partner events; and a bounded TTL <code class="i">OrderedDict</code> over an unbounded set that exceeded 1,000 keys."<br/><br/>
-          <strong>4. Challenge, Quality &amp; Tip:</strong> "The hardest part was closing overlapping proxy, authentication, and replay flaws without breaking legacy partners or adding Redis. One documented P1 weak spot is externalizing <code class="i">webhook_secret</code> out of JSON config into a managed secrets vault. Next time I would also emit structured 401, 409, and 429 counters from <code class="i">InvoiceGateway</code> for real-time alerting. My practical tip is always replay captured partner traffic before deploying an emergency security patch."<br/><br/>
-          <strong>5. Closing Line:</strong> "<strong>The task is now complete.</strong>"
-        </div>
-
-        <div class="alert-red" style="margin-bottom:0;">
-          <strong>SILENT STOP PROTOCOL (DO NOT SPEAK THIS PART!):</strong><br/>
-          Wait <strong>2 FULL SILENT SECONDS</strong> → move mouse to the <strong>right Dock</strong> → click Recorder → click <strong>Stop Recording</strong> in complete silence! Never edit any repo file afterward.
+        <div class="card-body">
+          <div class="micro-bar">
+            <strong>Do NOT modify any repo file after stopping.</strong> Package all 3 inputs + 2 outputs cleanly into <code class="i">Deliverables.zip</code>:
+          </div>
+          <pre class="cmd">cd ~/Projects &amp;&amp; rm -f ~/Documents/dawn_task_2p3m515d/"final output 1.zip" ~/Documents/dawn_task_2p3m515d/"final output 2.md" ~/Documents/dawn_task_2p3m515d/Deliverables.zip &amp;&amp; zip -qr ~/Documents/dawn_task_2p3m515d/"final output 1.zip" invoice-gateway-service -x "*/__pycache__/*" "*/logs/*.log" "*/logs/*.jsonl" "*/data/*" &amp;&amp; cp -p ~/Projects/invoice-gateway-service/remediation_report.md ~/Documents/dawn_task_2p3m515d/"final output 2.md" &amp;&amp; cd ~/Documents/dawn_task_2p3m515d &amp;&amp; zip -r Deliverables.zip "input 1.zip" "input 2.log" "input 3.jsonl" "final output 1.zip" "final output 2.md" &amp;&amp; unzip -l Deliverables.zip</pre>
+          <ul class="chk" style="margin-top:8px;">
+            <li><strong>Spot-Check MP4:</strong> Check start, middle, and end for clear audio, menu-bar clock seconds, right Dock, Accessibility Inspector dot (window closed), and zero PII.</li>
+            <li><strong>Metadata.rtf:</strong> Confirm <code class="i">Request</code> matches approved Goal word-for-word, <code class="i">Topology</code> lists <code class="i">TextEdit (LOOKUP) → Positron (CREATE/MODIFY) → TextEdit (LOOKUP)</code>, and <code class="i">Used Apps</code> matches recorder.</li>
+            <li><strong>Final note:</strong> Write exact source phrase: <code class="i">AI-generated before recording</code> for your 3 generated input files.</li>
+            <li><strong>Run checks ONCE</strong> after uploading all 4 files and wait patiently.</li>
+          </ul>
         </div>
       </div>
     </section>
 
+    <div class="footer-bar">
+      <button class="btn" onclick="resetDone()">↺ Reset Checkboxes</button>
+      <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to Top</button>
+    </div>
   </main>
 
-  <!-- PINNED BOTTOM THUMB NAVIGATION BAR (PREV / NEXT!) -->
-  <footer class="nav-bar">
-    <div class="nav-inner">
-      <button id="prevBtn" class="nav-btn nav-prev" onclick="stepPage(-1)">⬅️ Prev</button>
-      <div id="pageCnt" class="nav-cnt">1 / 20</div>
-      <button id="nextBtn" class="nav-btn nav-next" onclick="stepPage(1)">Next Step ➡️</button>
-    </div>
-  </footer>
-
-  <!-- SOS RESCUE MODAL -->
-  <div id="sosModal" class="modal-bg" onclick="if(event.target===this) toggleSOS()">
-    <div class="modal">
-      <h3>🩹 Instant Calm Rescue Scripts <button class="btn" onclick="toggleSOS()">✕ Close</button></h3>
-      <div class="act-blk b-speak">
-        <span class="lbl">👀 If a Problems / Pyrefly Warning Appears</span><br/>
-        "I notice Positron's Problems tab shows a static linter hint on the console input buffer because variables came from an earlier cell—checking the live Console output confirms our code executed cleanly with zero runtime errors."
-      </div>
-      <div class="act-blk b-speak">
-        <span class="lbl">Typo / SyntaxError / IndentationError</span><br/>
-        "I notice a small typo on line X in the center Editor pane—clicking line X to fix it, saving via File → Save, and re-running the test."
-      </div>
-      <div class="act-blk b-speak">
-        <span class="lbl">45-Second Continuous Typing Rule</span><br/>
-        Every chunk here is 10–25 seconds! Tap <strong>⏱️ 0s</strong> in the HUD if you want a live timer—it turns amber at 28s and red at 38s. Click <strong>File → Save</strong> to reset!
-      </div>
-      <div class="act-blk b-pause" style="margin-bottom:0;">
-        <span class="lbl">Shortcuts Rule</span><br/>
-        <strong>Cmd+C, Cmd+V, and Cmd+S do NOT count</strong> toward the 10-shortcut cap—just narrate copy/paste aloud! Prefer mouse menus where practical.
-      </div>
-    </div>
-  </div>
-
   <script>
-    const pages = Array.from(document.querySelectorAll('.page'));
-    const sel = document.getElementById('jumpSel');
-    let cur = 0;
-
-    pages.forEach((pg, idx) => {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.textContent = pg.dataset.title || `Page ${idx + 1}`;
-      sel.appendChild(opt);
-    });
-
-    function goPage(idx) {
-      cur = Math.max(0, Math.min(pages.length - 1, idx));
-      pages.forEach((p, i) => p.classList.toggle('active', i === cur));
-      sel.value = cur;
-      document.getElementById('pageCnt').textContent = `${cur + 1} / ${pages.length}`;
-      document.getElementById('prevBtn').disabled = (cur === 0);
-      const nb = document.getElementById('nextBtn');
-      if (cur === pages.length - 1) { nb.textContent = '🎉 Done!'; nb.disabled = true; }
-      else { nb.textContent = 'Next Step ➡️'; nb.disabled = false; }
-      document.getElementById('progFill').style.width = `${Math.round(((cur + 1) / pages.length) * 100)}%`;
-      try { localStorage.setItem('inv_gw_20pg_cur', String(cur)); } catch (e) {}
-      if (!document.body.classList.contains('show-all')) window.scrollTo({ top: 0, behavior: 'smooth' });
-      else pages[cur].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    function stepPage(delta) { goPage(cur + delta); }
-
-    function toggleViewMode() {
-      const all = document.body.classList.toggle('show-all');
-      const b = document.getElementById('modeBtn');
-      b.textContent = all ? '📱 Pages' : '📄 All';
-      b.classList.toggle('on', !all);
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
-      if (e.key === 'ArrowRight') stepPage(1);
-      if (e.key === 'ArrowLeft') stepPage(-1);
-    });
-
-    let s = 0, tid = null, sc = 0;
+    let s = 0, tid = null;
     const fmt = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+
     function drawClk() {
-      const c = document.getElementById('clk'), p = document.getElementById('pulse');
-      c.textContent = fmt(s); c.className = 'clock';
-      if (s >= 95 && s < 118) c.classList.add('hot');
-      else if (s >= 900 && s < 3300) c.classList.add('safe');
-      else if (s >= 3300) c.classList.add('hot');
-      if (tid && s > 0 && s % 5 === 0) {
-        p.classList.add('speak'); p.textContent = '🎙️ SPEAK';
-        setTimeout(() => { p.classList.remove('speak'); p.textContent = '🎙️ 5s Beat'; }, 1250);
+      const c = document.getElementById('clk');
+      const z = document.getElementById('zone');
+      const p = document.getElementById('pulse');
+      c.textContent = fmt(s);
+      c.className = 'clock';
+
+      if (s < 90) {
+        z.textContent = 'OPEN <2m';
+        z.style.color = '#38bdf8';
+      } else if (s < 115) {
+        c.classList.add('hot');
+        z.textContent = 'MOVE TO POSITRON!';
+        z.style.color = '#fb7185';
+      } else if (s < 900) {
+        z.textContent = 'AUDIT (15m MIN)';
+        z.style.color = '#fbbf24';
+      } else if (s < 1080) {
+        c.classList.add('safe');
+        z.textContent = '✓ 15m HIT';
+        z.style.color = '#34d399';
+      } else if (s < 2400) {
+        c.classList.add('safe');
+        z.textContent = '✓ SAFE END';
+        z.style.color = '#34d399';
+      } else {
+        c.classList.add('hot');
+        z.textContent = '⚠ WRAP <40m';
+        z.style.color = '#fb7185';
+      }
+
+      if (tid && s > 0 && s % 6 === 0) {
+        p.classList.add('speak');
+        p.textContent = '🎙️ SPEAK NOW';
+        setTimeout(() => {
+          p.classList.remove('speak');
+          p.textContent = '🎙️ 6s Beat';
+        }, 1400);
       }
     }
+
     function toggleTimer() {
       const b = document.getElementById('tBtn');
-      if (tid) { clearInterval(tid); tid = null; b.textContent = '▶ Resume'; b.className = 'btn go'; }
-      else { tid = setInterval(() => { s++; drawClk(); }, 1000); b.textContent = '⏸ Pause'; b.className = 'btn amb'; }
-    }
-    function resetTimer() {
-      if (tid) { clearInterval(tid); tid = null; }
-      s = 0; const b = document.getElementById('tBtn'); b.textContent = '▶ Start'; b.className = 'btn go'; drawClk();
-    }
-
-    let ts = 0, ttid = null;
-    function toggleTypeGuard() {
-      const b = document.getElementById('typeBtn');
-      if (ttid) { clearInterval(ttid); ttid = null; ts = 0; b.textContent = '⏱️ 0s'; b.className = 'btn'; }
-      else {
-        ts = 0; b.textContent = '⏱️ 0s'; b.className = 'btn go';
-        ttid = setInterval(() => {
-          ts++; b.textContent = `⏱️ ${ts}s`;
-          if (ts >= 38) { b.className = 'btn red'; b.textContent = `🛑 ${ts}s SAVE!`; }
-          else if (ts >= 28) { b.className = 'btn amb'; }
-        }, 1000);
+      if (tid) {
+        clearInterval(tid); tid = null;
+        b.textContent = '▶ Resume'; b.className = 'btn go';
+      } else {
+        tid = setInterval(() => { s++; drawClk(); }, 1000);
+        b.textContent = '⏸ Pause'; b.className = 'btn amb';
       }
     }
 
-    function addShortcut() {
-      sc++; const b = document.getElementById('scBtn');
-      b.textContent = `⌨️ ${sc}/10`; b.className = sc >= 9 ? 'btn red' : (sc >= 6 ? 'btn amb' : 'btn');
-    }
-    function toggleSOS() { document.getElementById('sosModal').classList.toggle('open'); }
-    let fs = 15;
-    function chFs(d) {
-      fs = Math.min(21, Math.max(12.5, fs + d));
-      document.documentElement.style.setProperty('--fs', fs + 'px');
-      document.documentElement.style.setProperty('--cfs', Math.max(11, fs - 2.3) + 'px');
+    function resetTimer() {
+      if (tid) { clearInterval(tid); tid = null; }
+      s = 0;
+      const b = document.getElementById('tBtn');
+      b.textContent = '▶ Start'; b.className = 'btn go';
+      const p = document.getElementById('pulse');
+      p.classList.remove('speak'); p.textContent = '🎙️ 6s Beat';
+      drawClk();
     }
 
+    function setView(v) {
+      document.body.classList.remove('only-touch', 'only-final');
+      ['vAll', 'vTouch', 'vFinal'].forEach(id => document.getElementById(id).classList.remove('on'));
+      if (v === 'touch') {
+        document.body.classList.add('only-touch');
+        document.getElementById('vTouch').classList.add('on');
+      } else if (v === 'final') {
+        document.body.classList.add('only-final');
+        document.getElementById('vFinal').classList.add('on');
+      } else {
+        document.getElementById('vAll').classList.add('on');
+      }
+    }
+
+    function toggleBeats() {
+      const hidden = document.body.classList.toggle('hide-beats');
+      const b = document.getElementById('bToggle');
+      b.textContent = hidden ? '🎙️ Voice Beats: OFF' : '🎙️ Voice Beats: ON';
+      b.classList.toggle('on', !hidden);
+    }
+
+    let fs = 15.5;
+    function chFs(d) {
+      fs = Math.min(22, Math.max(12.5, fs + d));
+      document.documentElement.style.setProperty('--fs', fs + 'px');
+      document.documentElement.style.setProperty('--cfs', Math.max(11, fs - 2.2) + 'px');
+    }
+
+    let wl = null;
+    async function toggleWake() {
+      const b = document.getElementById('wBtn');
+      if (!('wakeLock' in navigator)) { b.textContent = '☀ N/A'; return; }
+      try {
+        if (wl) {
+          await wl.release(); wl = null;
+          b.textContent = '☀ Wake'; b.classList.remove('on');
+        } else {
+          wl = await navigator.wakeLock.request('screen');
+          b.textContent = '☀ ON'; b.classList.add('on');
+          wl.addEventListener('release', () => { wl = null; b.textContent = '☀ Wake'; b.classList.remove('on'); });
+        }
+      } catch (e) { b.textContent = '☀ Wake'; }
+    }
+
+    document.querySelectorAll('.card[data-k]').forEach(c => {
+      const cb = c.querySelector('.done-lbl input');
+      cb.onchange = () => {
+        c.classList.toggle('done', cb.checked);
+        const m = {};
+        document.querySelectorAll('.card[data-k]').forEach(x => { m[x.dataset.k] = x.querySelector('.done-lbl input').checked; });
+        try { localStorage.setItem('inv_gw_final_runbook_v2', JSON.stringify(m)); } catch (e) {}
+      };
+    });
+
     try {
-      const saved = Number(localStorage.getItem('inv_gw_20pg_cur'));
-      if (!Number.isNaN(saved) && saved >= 0 && saved < pages.length) cur = saved;
+      const saved = localStorage.getItem('inv_gw_final_runbook_v2');
+      if (saved) {
+        const m = JSON.parse(saved);
+        document.querySelectorAll('.card[data-k]').forEach(c => {
+          if (c.dataset.k in m) {
+            const cb = c.querySelector('.done-lbl input');
+            cb.checked = m[c.dataset.k];
+            c.classList.toggle('done', cb.checked);
+          }
+        });
+      }
     } catch (e) {}
-    goPage(cur);
+
+    function resetDone() {
+      document.querySelectorAll('.card[data-k]').forEach(c => {
+        c.querySelector('.done-lbl input').checked = false;
+        c.classList.remove('done');
+      });
+      try { localStorage.removeItem('inv_gw_final_runbook_v2'); } catch (e) {}
+    }
+
     drawClk();
   </script>
 </body>
